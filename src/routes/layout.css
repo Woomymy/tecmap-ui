@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+:root {
+    --bg: #222;
+    --fg: #FFFFFF;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+}
