@@ -1,7 +1,54 @@
-<div class="m-5">
-    <h1 class="text-3xl"><b>TECMap</b></h1>
+<script lang="ts">
+	import createClient from 'openapi-fetch';
+	import type { paths } from '$lib/api_schema';
+	import { apiBaseUrl } from '$lib/constants';
+	import { onMount } from 'svelte';
 
-    <hr class="w-[25%] mb-10 mt-10">
-    <p>Carte temps réel des bus LETEC</p>
-    <p>Ce projet n'est pas lié à LETEC et se base sur les données opendata</p>
+	let stops_count: Awaited<ReturnType<typeof getStopsCount>> | undefined = $state(undefined);
+	const client = createClient<paths>({ baseUrl: apiBaseUrl });
+
+	async function getStopsCount() {
+		return client.GET('/api/v1/stops/count');
+	}
+	onMount(async () => {
+		stops_count = await getStopsCount();
+	});
+</script>
+
+<div class="m-5">
+	<h1 class="text-3xl"><b>TECMap</b></h1>
+
+	<hr class="mt-10 mb-10 w-[25%]" />
+	<p>Carte temps réel des bus LETEC</p>
+	<p>Ce projet n'est pas lié à LETEC et se base sur les données opendata</p>
+
+	<section id="stats" class="grid grid-cols-2 pt-10 gap-10">
+		<div>
+			<p class="stat-title">Arrêts</p>
+			<p class="stat-count">
+				{stops_count && stops_count.data ? stops_count.data.count : 'Inconnu'}
+			</p>
+		</div>
+		<div>
+			<p class="stat-title">Véhicules</p>
+			<p class="stat-count">50</p>
+		</div>
+		<div>
+			<p class="stat-title">Ligne</p>
+			<p class="stat-count">900</p>
+		</div>
+	</section>
 </div>
+
+<style lang="postcss">
+	@reference "tailwindcss";
+	#stats div {
+        @apply text-2xl;
+        .stat-title {
+        @apply font-bold;
+		}
+		.stat-count {
+			@apply text-amber-300;
+		}
+	}
+</style>
