@@ -8,66 +8,80 @@
 		ScaleControl,
 		GeoJSONSource,
 		CircleLayer,
-		SymbolLayer
+		SymbolLayer,
+		CustomControl
 	} from 'svelte-maplibre-gl';
 	import * as maplibregljs from 'maplibre-gl';
-    import { apiBaseUrl, belgiumBounds } from '$lib/constants';
+	import { apiBaseUrl, belgiumBounds } from '$lib/constants';
 	import createClient from 'openapi-fetch';
 	import type { paths } from '$lib/api_schema';
 	import { onMount } from 'svelte';
-	import { expandClusters, selectStop } from '$lib/ui';
-	import Header from '$lib/Header.svelte';
+	import { expandClusters, selectStop, setLayersVisibility } from '$lib/ui';
+	import Header from '$lib/components/Header.svelte';
 	import type { FocusedStop } from '$lib/states';
-	import { StopsLayers } from '$lib/enums';
+	import { LayerType, StopsLayers } from '$lib/enums';
+	import { DisplayControl } from '$lib/components/controls/DisplayControl';
 
 	let map: maplibregljs.Map | undefined = $state.raw();
-    let focusedStop: FocusedStop = $state({ id: null, details: null });
-    let cursor = $state("default");
+	let focusedStop: FocusedStop = $state({ id: null, details: null });
+	let cursor = $state('default');
 
-    const client = createClient<paths>({ baseUrl: apiBaseUrl })
+	const client = createClient<paths>({ baseUrl: apiBaseUrl });
+	let selectValue = $state({ value: LayerType.Stops });
+	const displayControl = new DisplayControl(selectValue);
 
-    let stopsData: Awaited<ReturnType<typeof getStops>> | undefined = $state(undefined);
+	let stopsVisible = $state(true);
+	let vehiclesVisible = $state(false);
 
-    async function getStops () {
-        return client.GET("/api/v1/stops", {
-            params: {
-                query: {
-                    min_lon: belgiumBounds[0],
-                    min_lat: belgiumBounds[1],
-                    max_lon: belgiumBounds[2],
-                    max_lat: belgiumBounds[3]
-                }
-            }
-        });
-    }
+	$effect(() => {
+		if (map) {
+			console.log(selectValue.value);
+			if (selectValue.value === LayerType.Stops) {
+				stopsVisible = true;
+				vehiclesVisible = false;
+			} else {
+				stopsVisible = false;
+				vehiclesVisible = false;
+			}
+		}
+	});
 
-    onMount(async () => {
-        stopsData = await getStops();
+	let stopsData: Awaited<ReturnType<typeof getStops>> | undefined = $state(undefined);
 
-        let source = map?.getSource('stops');
-        if (source && stopsData?.data) {
-            (source as maplibregljs.GeoJSONSource).setData(stopsData.data);
-        }
-    })
+	async function getStops() {
+		return client.GET('/api/v1/stops', {
+			params: {
+				query: {
+					min_lon: belgiumBounds[0],
+					min_lat: belgiumBounds[1],
+					max_lon: belgiumBounds[2],
+					max_lat: belgiumBounds[3]
+				}
+			}
+		});
+	}
 
-    async function onmouseenter() { cursor = "pointer"; };
-    async function onmouseleave() { cursor = "default"; };
+	onMount(async () => {
+		stopsData = await getStops();
+
+		let source = map?.getSource('stops');
+		if (source && stopsData?.data) {
+			(source as maplibregljs.GeoJSONSource).setData(stopsData.data);
+		}
+	});
+
+	async function onmouseenter() {
+		cursor = 'pointer';
+	}
+	async function onmouseleave() {
+		cursor = 'default';
+	}
 </script>
 
-<style>
-:global(body) {
-    display: flex;
-    flex-direction: column;
-}
-    :global(body), :global(html) {
-        height: 100%;
-    }
-</style>
-
 <Header>
-    {#if focusedStop.id && focusedStop.details}
-        <p class="bg-amber-200 p-2 rounded">{focusedStop.details.name}</p>
-    {/if}
+	{#if focusedStop.id && focusedStop.details}
+		<p class="rounded bg-amber-200 p-2">{focusedStop.details.name}</p>
+	{/if}
 </Header>
 
 <MapLibre
@@ -83,7 +97,7 @@
 		[belgiumBounds[0], belgiumBounds[1]],
 		[belgiumBounds[2], belgiumBounds[3]]
 	]}
-    {cursor}
+	{cursor}
 >
 	<RasterTileSource
 		tiles={['https://tile.openstreetmap.org/{z}/{x}/{y}.png']}
@@ -95,52 +109,66 @@
 		<RasterLayer />
 	</RasterTileSource>
 	<GeoJSONSource id="stops" cluster={true} data={{}} clusterMaxZoom={10} clusterRadius={40}>
-		<CircleLayer
-			id={StopsLayers.Clusters}
-			filter={['has', 'point_count']}
-			paint={{
-				'circle-color': [
-					'step',
-					['get', 'point_count'],
-					'#fde582',
-					50,
-					'rgb(255, 218, 69)',
-					200,
-					'#ffcc00'
-				],
-				'circle-radius': ['step', ['get', 'point_count'], 14, 50, 18, 200, 24],
-				'circle-stroke-width': 1,
-				'circle-stroke-color': '#000'
-			}}
-            onclick={(e) => expandClusters(map, StopsLayers.Clusters, e)}
-            {onmouseenter}
-            {onmouseleave}
-		/>
-		<SymbolLayer
-			id={StopsLayers.ClustersCountText}
-			filter={['has', 'point_count']}
-			layout={{
-				'text-field': ['get', 'point_count_abbreviated'],
-				'text-size': 14
-			}}
-			paint={{
-				'text-color': '#000'
-			}}
-		/>
-		<CircleLayer
-			id={StopsLayers.Points}
-			filter={['!', ['has', 'point_count']]}
-			paint={{
-				'circle-color': '#ff8000',
-				'circle-radius': 6,
-				'circle-stroke-width': 1,
-				'circle-stroke-color': '#000'
-			}}
-            onclick={(e) => selectStop(map, focusedStop, StopsLayers.Points, e)}
-            {onmouseenter}
-            {onmouseleave}
-		/>
+		{#if stopsVisible}
+			<CircleLayer
+				id={StopsLayers.Clusters}
+				filter={['has', 'point_count']}
+				paint={{
+					'circle-color': [
+						'step',
+						['get', 'point_count'],
+						'#fde582',
+						50,
+						'rgb(255, 218, 69)',
+						200,
+						'#ffcc00'
+					],
+					'circle-radius': ['step', ['get', 'point_count'], 14, 50, 18, 200, 24],
+					'circle-stroke-width': 1,
+					'circle-stroke-color': '#000'
+				}}
+				onclick={(e) => expandClusters(map, StopsLayers.Clusters, e)}
+				{onmouseenter}
+				{onmouseleave}
+			/>
+			<SymbolLayer
+				id={StopsLayers.ClustersCountText}
+				filter={['has', 'point_count']}
+				layout={{
+					'text-field': ['get', 'point_count_abbreviated'],
+					'text-size': 14
+				}}
+				paint={{
+					'text-color': '#000'
+				}}
+			/>
+			<CircleLayer
+				id={StopsLayers.Points}
+				filter={['!', ['has', 'point_count']]}
+				paint={{
+					'circle-color': '#ff8000',
+					'circle-radius': 6,
+					'circle-stroke-width': 1,
+					'circle-stroke-color': '#000'
+				}}
+				onclick={(e) => selectStop(map, focusedStop, StopsLayers.Points, e)}
+				{onmouseenter}
+				{onmouseleave}
+			/>
+		{/if}
 	</GeoJSONSource>
+	<CustomControl position="top-left" control={displayControl} />
 	<ScaleControl />
 	<NavigationControl />
 </MapLibre>
+
+<style>
+	:global(body) {
+		display: flex;
+		flex-direction: column;
+	}
+	:global(body),
+	:global(html) {
+		height: 100%;
+	}
+</style>

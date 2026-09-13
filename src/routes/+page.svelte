@@ -3,7 +3,7 @@
 	import type { paths } from '$lib/api_schema';
 	import { apiBaseUrl } from '$lib/constants';
 	import { onMount } from 'svelte';
-	import Header from '$lib/Header.svelte';
+	import Header from '$lib/components/Header.svelte';
 
 	let stops_count: Awaited<ReturnType<typeof getStopsCount>> | undefined = $state(undefined);
 	const client = createClient<paths>({ baseUrl: apiBaseUrl });

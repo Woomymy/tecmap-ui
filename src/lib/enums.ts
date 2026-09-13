@@ -3,3 +3,8 @@ export enum StopsLayers {
     ClustersCountText = "stops-clusters-count-text",
     Points = "stops-points"
 }
+
+export enum LayerType {
+    Stops,
+    Vehicles
+}

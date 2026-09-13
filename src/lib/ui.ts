@@ -1,8 +1,9 @@
-import type { GeoJSONSource, Map, MapMouseEvent } from "maplibre-gl";
+import type { GeoJSONSource, Map, MapMouseEvent, VisibilitySpecification } from "maplibre-gl";
 import type { paths } from "./api_schema";
 import type { FocusedStop } from "./states";
 import createClient from "openapi-fetch";
 import { apiBaseUrl } from "./constants";
+import { LayerType, StopsLayers } from "./enums";
 
 export async function expandClusters(map: Map | undefined, layerId: string, e: MapMouseEvent) {
     if (!map) return;
@@ -41,5 +42,19 @@ export async function selectStop(map: Map | undefined, focusedStop: FocusedStop,
     if (data) {
         focusedStop.id = data.id;
         focusedStop.details = data;
+    }
+}
+
+export async function setLayersVisibility(map: Map, layerType: LayerType, visibility: VisibilitySpecification) {
+    const targetedLayers: string[] = [];
+    if (layerType === LayerType.Stops) {
+        targetedLayers.push(...Object.entries(StopsLayers).map((([_k, v], _) => v)))
+    }
+
+    for (const layer of targetedLayers) {
+        const mapLayer = map.getLayer(layer);
+        if (mapLayer) {
+            mapLayer.setLayoutProperty('visibility', visibility);
+        }
     }
 }
