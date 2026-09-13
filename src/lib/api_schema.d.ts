@@ -684,7 +684,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StopsDetailsResponse"][];
+                    "application/json": components["schemas"]["StopsDetailsResponse"];
                 };
             };
             /** @description Stop was not found */

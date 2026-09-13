@@ -3,6 +3,7 @@
 	import type { paths } from '$lib/api_schema';
 	import { apiBaseUrl } from '$lib/constants';
 	import { onMount } from 'svelte';
+	import Header from '$lib/Header.svelte';
 
 	let stops_count: Awaited<ReturnType<typeof getStopsCount>> | undefined = $state(undefined);
 	const client = createClient<paths>({ baseUrl: apiBaseUrl });
@@ -14,6 +15,8 @@
 		stops_count = await getStopsCount();
 	});
 </script>
+
+<Header />
 
 <div class="m-5">
 	<h1 class="text-3xl"><b>TECMap</b></h1>

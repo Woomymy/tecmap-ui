@@ -1,1 +1,146 @@
-<p>Map</p>
+<script lang="ts">
+	import 'svelte-maplibre-gl/vite';
+	import {
+		MapLibre,
+		NavigationControl,
+		RasterTileSource,
+		RasterLayer,
+		ScaleControl,
+		GeoJSONSource,
+		CircleLayer,
+		SymbolLayer
+	} from 'svelte-maplibre-gl';
+	import * as maplibregljs from 'maplibre-gl';
+    import { apiBaseUrl, belgiumBounds } from '$lib/constants';
+	import createClient from 'openapi-fetch';
+	import type { paths } from '$lib/api_schema';
+	import { onMount } from 'svelte';
+	import { expandClusters, selectStop } from '$lib/ui';
+	import Header from '$lib/Header.svelte';
+	import type { FocusedStop } from '$lib/states';
+	import { StopsLayers } from '$lib/enums';
+
+	let map: maplibregljs.Map | undefined = $state.raw();
+    let focusedStop: FocusedStop = $state({ id: null, details: null });
+    let cursor = $state("default");
+
+    const client = createClient<paths>({ baseUrl: apiBaseUrl })
+
+    let stopsData: Awaited<ReturnType<typeof getStops>> | undefined = $state(undefined);
+
+    async function getStops () {
+        return client.GET("/api/v1/stops", {
+            params: {
+                query: {
+                    min_lon: belgiumBounds[0],
+                    min_lat: belgiumBounds[1],
+                    max_lon: belgiumBounds[2],
+                    max_lat: belgiumBounds[3]
+                }
+            }
+        });
+    }
+
+    onMount(async () => {
+        stopsData = await getStops();
+
+        let source = map?.getSource('stops');
+        if (source && stopsData?.data) {
+            (source as maplibregljs.GeoJSONSource).setData(stopsData.data);
+        }
+    })
+
+    async function onmouseenter() { cursor = "pointer"; };
+    async function onmouseleave() { cursor = "default"; };
+</script>
+
+<style>
+:global(body) {
+    display: flex;
+    flex-direction: column;
+}
+    :global(body), :global(html) {
+        height: 100%;
+    }
+</style>
+
+<Header>
+    {#if focusedStop.id && focusedStop.details}
+        <p class="bg-amber-200 p-2 rounded">{focusedStop.details.name}</p>
+    {/if}
+</Header>
+
+<MapLibre
+	class="h-full"
+	zoom={2}
+	bind:map
+	center={[4.67, 50.64]}
+	bounds={[
+		[belgiumBounds[0], belgiumBounds[1]],
+		[belgiumBounds[2], belgiumBounds[3]]
+	]}
+	maxBounds={[
+		[belgiumBounds[0], belgiumBounds[1]],
+		[belgiumBounds[2], belgiumBounds[3]]
+	]}
+    {cursor}
+>
+	<RasterTileSource
+		tiles={['https://tile.openstreetmap.org/{z}/{x}/{y}.png']}
+		tileSize={256}
+		minzoom={0}
+		maxzoom={19}
+		attribution="© OpenStreetMap contributors"
+	>
+		<RasterLayer />
+	</RasterTileSource>
+	<GeoJSONSource id="stops" cluster={true} data={{}} clusterMaxZoom={10} clusterRadius={40}>
+		<CircleLayer
+			id={StopsLayers.Clusters}
+			filter={['has', 'point_count']}
+			paint={{
+				'circle-color': [
+					'step',
+					['get', 'point_count'],
+					'#fde582',
+					50,
+					'rgb(255, 218, 69)',
+					200,
+					'#ffcc00'
+				],
+				'circle-radius': ['step', ['get', 'point_count'], 14, 50, 18, 200, 24],
+				'circle-stroke-width': 1,
+				'circle-stroke-color': '#000'
+			}}
+            onclick={(e) => expandClusters(map, StopsLayers.Clusters, e)}
+            {onmouseenter}
+            {onmouseleave}
+		/>
+		<SymbolLayer
+			id={StopsLayers.ClustersCountText}
+			filter={['has', 'point_count']}
+			layout={{
+				'text-field': ['get', 'point_count_abbreviated'],
+				'text-size': 14
+			}}
+			paint={{
+				'text-color': '#000'
+			}}
+		/>
+		<CircleLayer
+			id={StopsLayers.Points}
+			filter={['!', ['has', 'point_count']]}
+			paint={{
+				'circle-color': '#ff8000',
+				'circle-radius': 6,
+				'circle-stroke-width': 1,
+				'circle-stroke-color': '#000'
+			}}
+            onclick={(e) => selectStop(map, focusedStop, StopsLayers.Points, e)}
+            {onmouseenter}
+            {onmouseleave}
+		/>
+	</GeoJSONSource>
+	<ScaleControl />
+	<NavigationControl />
+</MapLibre>
