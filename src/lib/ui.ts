@@ -53,6 +53,19 @@ export async function selectStop(map: Map | undefined, focusedStop: FocusedStop,
     }
 }
 
+export async function loadSvg(map: Map | undefined, name: string, url: string) {
+    const res = await fetch(url);
+    const svgText = await res.text();
+
+    const img = new Image(512, 512);
+    img.onload = () => {
+        if (map && !map.getImage(name)) {
+            map.addImage(name, img, { sdf: true, pixelRatio: 8 });
+        }
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+}
+
 /*
 export async function setLayersVisibility(map: Map, layerType: LayerType, visibility: VisibilitySpecification) {
     const targetedLayers: string[] = [];
