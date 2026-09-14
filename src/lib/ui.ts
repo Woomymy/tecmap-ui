@@ -38,13 +38,22 @@ export async function selectStop(map: Map | undefined, focusedStop: FocusedStop,
     const { data, error } = await client.GET("/api/v1/stops/details", {
         params: { query: { stop_id } }
     });
-    
+
+    const { data: next_data, error: next_error } = await client.GET("/api/v1/stops/next_busses", {
+        params: { query: { stop_id } }
+    });
+
     if (data) {
         focusedStop.id = data.id;
         focusedStop.details = data;
+
+        if (next_data) {
+            focusedStop.next_busses = next_data;
+        }
     }
 }
 
+/*
 export async function setLayersVisibility(map: Map, layerType: LayerType, visibility: VisibilitySpecification) {
     const targetedLayers: string[] = [];
     if (layerType === LayerType.Stops) {
@@ -58,3 +67,4 @@ export async function setLayersVisibility(map: Map, layerType: LayerType, visibi
         }
     }
 }
+*/

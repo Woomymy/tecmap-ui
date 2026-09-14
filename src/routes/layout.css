@@ -4,6 +4,7 @@
 :root {
     --bg: #222;
     --fg: #FFFFFF;
+    --accent: rgb(252 211 77);
 }
 
 body {
