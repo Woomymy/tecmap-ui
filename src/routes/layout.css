@@ -5,6 +5,8 @@
     --bg: #222;
     --fg: #FFFFFF;
     --accent: rgb(252 211 77);
+    --on-accent: #000;
+    --surface-on-accent: #fee685;
 }
 
 body {

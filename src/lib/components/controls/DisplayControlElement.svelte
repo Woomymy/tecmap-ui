@@ -7,7 +7,7 @@
 <div class="flex flex-row gap-2 rounded bg-white p-2 text-black">
 	<label
 		for="stops"
-		class="rounded border p-1 has-checked:border-none has-checked:bg-black has-checked:text-amber-300"
+		class="rounded border p-1 has-checked:border-none has-checked:bg-(--on-accent) has-checked:text-(--accent)"
 	>
 		<input
 			id="stops"
@@ -20,7 +20,7 @@
 	</label>
 	<label
 		for="vehicles"
-		class="rounded border p-1 has-checked:border-none has-checked:bg-black has-checked:text-amber-300"
+		class="rounded border p-1 has-checked:border-none has-checked:bg-(--on-accent) has-checked:text-(--accent)"
 	>
 		<input
 			id="vehicles"

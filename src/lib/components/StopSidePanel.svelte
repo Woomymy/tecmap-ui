@@ -11,11 +11,11 @@
 	let { stop }: Props = $props();
 </script>
 
-<div class="w-[25%] bg-(--bg) text-(--fg) p-1 h-full flex flex-col gap-5">
+<div class="bg-(--bg) text-(--fg) p-1 flex gap-5 flex-col h-[50%] md:w-[25%] md:h-full">
 	{#if stop.id && stop.details}
     <section>
-		<h2>{stop.details.name}</h2>
-        <hr>
+		<h2 class="text-2xl">{stop.details.name}</h2>
+        <hr class="w-[50%]">
 		<p>{stop.details.desc}</p>
     </section>
     <div class="self-center">
@@ -25,7 +25,7 @@
         <input class="appearance-none" type="radio" name="dipslay-selection" id="visits" value="visits" bind:group={displaySelection}>
     </div>
     {#if displaySelection == "lines"}
-    <section class="overflow-y-scroll grid grid-cols-[1fr_4fr] items-start justify-start gap-x-2 gap-y-5">
+    <section class="pb-2 overflow-y-scroll grid grid-cols-[1fr_4fr] items-start justify-start gap-x-2 gap-y-5">
 		{#each stop.details.lines as line}
 				<p class="rounded p-0.5 text-black text-right" style={'background-color: #' + line.route_color}
 					>{line.route_short_name}</p
@@ -34,7 +34,7 @@
 		{/each}
     </section>
     {:else}
-    <section class="overflow-y-scroll h-full">
+    <section class="pb-2 overflow-y-scroll h-full">
         <ul class="gap-5 flex flex-col">
         {#each stop.next_busses as visit}
             <li class={visit.schedule_relationship === StopScheduleRelationship.Skipped ? "line-through" : ""}>
@@ -51,17 +51,3 @@
 		<p class="mt-5">Sélectionnez d'abbord un arrêt</p>
 	{/if}
 </div>
-
-<style lang="postcss">
-	@reference "tailwindcss";
-	h2 {
-		@apply text-xl pb-1;
-	}
-    section {
-        @apply pb-2;
-    }
-
-    hr {
-        @apply w-[50%];
-    }
-</style>

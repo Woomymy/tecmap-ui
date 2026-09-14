@@ -83,10 +83,12 @@
 <div class="flex h-screen flex-col overflow-hidden">
 	<Header>
 		{#if focusedStop.id && focusedStop.details}
-			<p class="rounded bg-amber-200 p-2">{focusedStop.details.name}</p>
+			<p class="rounded bg-(--surface-on-accent) p-2">{focusedStop.details.name}</p>
+		{:else}
+			<p class="rounded bg-(--surface-on-accent) p-2">Cliquez sur un arrêt</p>
 		{/if}
 	</Header>
-	<div class="flex min-h-0 flex-1 flex-row">
+	<div class="flex min-h-0 flex-1 flex-col md:flex-row">
 		<MapLibre
 			class="w-full flex-1"
 			zoom={2}
@@ -173,11 +175,6 @@
 </div>
 
 <style>
-/*
-	:global(body) {
-		display: flex;
-		flex-direction: column;
-	}*/
 	:global(body),
 	:global(html) {
 		height: 100%;
