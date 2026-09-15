@@ -1,7 +1,12 @@
 <script lang="ts">
 	import { LayerType } from "$lib/enums";
+	import type { MapState } from "$lib/state/MapState.svelte";
 
-    let { selectValue } = $props();
+	interface Props {
+		mapState: MapState
+	}
+
+    let { mapState }: Props = $props();
 </script>
 
 <div class="flex flex-row gap-2 rounded bg-white p-2 text-black">
@@ -15,7 +20,7 @@
 			type="radio"
 			value={LayerType.Stops}
 			class="appearance-none" // Hide the checkbox
-            bind:group={selectValue.value}
+            bind:group={mapState.selectedLayer}
 		/>Arrêts
 	</label>
 	<label
@@ -28,7 +33,7 @@
 			value={LayerType.Vehicles}
 			type="radio"
 			class="appearance-none" // Hide the checkbox
-            bind:group={selectValue.value}
+            bind:group={mapState.selectedLayer}
 		/>Véhicules
 	</label>
 </div>

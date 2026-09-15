@@ -2,18 +2,16 @@ import { type IControl, Map, type ControlPosition } from "maplibre-gl";
 import { mount, unmount, type Component } from "svelte";
 
 import DisplayControlElement from '$lib/components/controls/DisplayControlElement.svelte';
-import type { LayerType } from "$lib/enums";
-
-type SelectValue = { value: LayerType };
+import type { MapState } from "$lib/state/MapState.svelte";
 
 export class DisplayControl implements IControl {
     #map: Map | undefined;
     #container: HTMLDivElement | undefined;
     #component: Component | undefined;
-    #selectValue: SelectValue;
+    #mapState: MapState;
 
-    constructor(selectValue: SelectValue) {
-        this.#selectValue = selectValue;
+    constructor(state: MapState) {
+        this.#mapState = state;
     }
 
     onAdd(map: Map): HTMLElement {
@@ -25,7 +23,7 @@ export class DisplayControl implements IControl {
             target: this.#container,
             props: {
                 map,
-                selectValue: this.#selectValue
+                mapState: this.#mapState
             }
         })
         return this.#container;

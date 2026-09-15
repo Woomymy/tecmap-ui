@@ -1,14 +1,13 @@
 <script lang="ts">
-	import { LayerType } from '$lib/enums';
-	import type { SidePanelControlState } from './SidePanelControl';
+	import type { MapState } from '$lib/state/MapState.svelte';
 
 	interface Props {
-		state: SidePanelControlState;
+		mapState: MapState;
 	}
 
-	let { state }: Props = $props();
+	let { mapState }: Props = $props();
 	function onclick() {
-		state.value = !state.value;
+		mapState.showSidePanel = !mapState.showSidePanel
 	}
 </script>
 
@@ -18,5 +17,5 @@
 	class="h-7.25 w-7.25 self-center rounded bg-white text-center text-black shadow-2xl border-gray-300 border-2 hover:bg-blue-400"
     title="Open the side menu"
     aria-label="Open the side menu"
-	{onclick}>{state.value ? '>' : '<'}
+	{onclick}>{mapState.showSidePanel ? '>' : '<'}
 </button>

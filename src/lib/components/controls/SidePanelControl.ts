@@ -2,16 +2,15 @@ import { type IControl, Map, type ControlPosition } from "maplibre-gl";
 import { mount, unmount, type Component } from "svelte";
 
 import SidePanelElement from '$lib/components/controls/SidePanelElement.svelte';
-
-export type SidePanelControlState = { value: boolean; };
+import type { MapState } from "$lib/state/MapState.svelte";
 
 export class SidePanelControl implements IControl {
     #map: Map | undefined;
     #container: HTMLDivElement | undefined;
     #component: Component | undefined;
-    #state: SidePanelControlState;
+    #state: MapState;
 
-    constructor(state: SidePanelControlState) {
+    constructor(state: MapState) {
         this.#state = state;
     }
 
@@ -24,7 +23,7 @@ export class SidePanelControl implements IControl {
             target: this.#container,
             props: {
                 map,
-                state: this.#state,
+                mapState: this.#state,
             }
         })
         return this.#container;
