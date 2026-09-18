@@ -5,7 +5,9 @@ export enum LayerType {
 
 export enum SourceType {
     Stops = "stops",
-    Vehicles = "vehicles"
+    Vehicles = "vehicles",
+    TripShape = "trip-shape",
+    TripShapeStops = "trip-shape-stops"
 }
 
 export enum StopsLayers {
@@ -20,6 +22,13 @@ export enum VehiclesLayers {
     Points = "vehicles-points",
     PointsBorders = "vehicles-points-borders",
     PointsText = "vehicles-points-text"
+}
+
+export enum TripShapeLayers {
+    Border = "trip-shape-border",
+    Shape = "trip-shape",
+    StopsPoints = "trip-shape-stops-points",
+    StopsPointsText = "trip-shape-stops-points-text"
 }
 
 export enum StopScheduleRelationship {

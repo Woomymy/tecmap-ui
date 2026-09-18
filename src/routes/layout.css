@@ -4,6 +4,7 @@
 :root {
     --bg: #222;
     --fg: #FFFFFF;
+    --fg-gray: #d5d6d8;
     --accent: rgb(252 211 77);
     --on-accent: #000;
     --surface-on-accent: #fee685;

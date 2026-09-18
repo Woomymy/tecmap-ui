@@ -4,12 +4,15 @@ import { LayerType, SourceType, StopsLayers, VehiclesLayers } from "$lib/enums";
 import type { GeoJSONSource, Map, MapMouseEvent } from "maplibre-gl";
 import createClient, { type Client } from "openapi-fetch";
 import arrow from '$lib/assets/arrow.svg'
-import type { FocusedStop } from "$lib/states";
+import type { FocusedStop, FocusedVehicle } from "$lib/states";
 
 export class MapState {
     selectedLayer = $state(LayerType.Stops);
-    showSidePanel = $state(true);
-    focusedStop: FocusedStop = $state({ id: null, details: null, next_busses: null });
+    showSidePanel = $state(false);
+
+    focusedEntity: LayerType = $derived(this.selectedLayer)
+    focusedStop: FocusedStop | undefined = $state();
+    focusedVehicle: FocusedVehicle | undefined = $state();
 
     map: Map | undefined = $state.raw();
     #client: Client<paths>;
@@ -23,23 +26,36 @@ export class MapState {
 
     constructor() {
         this.#client = createClient({ baseUrl: apiBaseUrl })
+
+        $effect(() => {
+            if (this.#vehiclesData) {
+                this.updateVehiclesData();
+            }
+        })
+
+        $effect(() => {
+            if (this.focusedVehicle) {
+                this.updateShape();
+            }
+        })
     }
 
     // Runs on map component mount
     async onMount() {
         // Fetch stops and vehicles data
-        await this.loadImages();
-        this.#stopsData = await this.fetchStops();
-        this.#vehiclesData = await this.fetchVehicles();
-
-        this.updateStopsData();
-        this.updateVehiclesData();
-
-        await this.initWs();
         this.initEvents();
     }
 
     initEvents() {
+        this.map?.on("load", async () => {
+            await this.loadImages();
+            this.#stopsData = await this.fetchStops();
+            this.updateStopsData();
+
+            this.#vehiclesData = await this.fetchVehicles();
+
+            await this.initWs();
+        });
         this.map?.on("moveend", this.updateWsViewbox)
     }
 
@@ -69,7 +85,6 @@ export class MapState {
     // Update WS vehicles viewbox
     async updateWsViewbox() {
         if (this.ws && this.map) {
-            console.log(this.map);
             const bounds = this.map.getBounds();
             this.ws.send(
                 JSON.stringify({
@@ -97,6 +112,7 @@ export class MapState {
 
     async fetchVehicles() {
         let bounds;
+
         if (this.map) {
             const b = this.map.getBounds();
             bounds = {
@@ -113,7 +129,6 @@ export class MapState {
                 max_lat: belgiumBounds[3]
             }
         }
-
         return this.#client.GET('/api/v1/vehicles', {
             params: {
                 query: bounds
@@ -166,27 +181,84 @@ export class MapState {
 
         if (!feat) return;
 
-        const client = createClient<paths>({ baseUrl: apiBaseUrl });
         const stop_id = feat.properties.id;
-        const { data, error } = await client.GET("/api/v1/stops/details", {
+        const { data, error } = await this.#client.GET("/api/v1/stops/details", {
             params: { query: { stop_id } }
         });
 
-        const { data: next_data, error: next_error } = await client.GET("/api/v1/stops/next_busses", {
+        const { data: next_data, error: next_error } = await this.#client.GET("/api/v1/stops/next_busses", {
             params: { query: { stop_id } }
         });
 
         if (data) {
-            this.focusedStop.id = data.id;
-            this.focusedStop.details = data;
-
-            if (next_data) {
-                this.focusedStop.next_busses = next_data;
+            this.focusedStop = {
+                id: data.id,
+                details: data,
+                next_busses: next_data
             }
         }
     }
 
+    /**
+     * Selects a vehicle for the side panel
+     * @param e The mouse event
+     */
+    async selectVehicle(e: MapMouseEvent) {
+        if (!this.map) return;
+        const feats = this.map.queryRenderedFeatures(e.point, {
+            layers: [VehiclesLayers.Points]
+        });
+        const feat = feats[0];
 
+        if (!feat) return;
+        const properties = feat.properties as components["schemas"]["GeoJsonFeature_VehiclePointProperties_PointGeometry"]["properties"];
+
+        const { data: stops_data, error: stops_error } = await this.#client.GET("/api/v1/trips/stops", {
+            params: { query: { trip_id: properties.trip_id } }
+        });
+
+        const { data: shape_data, error: shape_error } = await this.#client.GET("/api/v1/trips/shape", {
+            params: { query: { trip_id: properties.trip_id } }
+        });
+
+
+
+
+        if (stops_data && shape_data) {
+            const shape_points: { type: string, features: object[] } = {
+                "type": "FeatureCollection", "features": []
+            };
+            for (const stop of stops_data) {
+                const feature = {
+                    "type": "Feature",
+                    "geometry": {
+                        "coordinates": [stop.stop_info.lon, stop.stop_info.lat],
+                        "type": "Point"
+                    },
+                    "properties": { id: stop.stop_id, stop_sequence: stop.stop_sequence, relation: stop.schedule_relationship }
+                }
+                shape_points.features.push(feature);
+            }
+            this.focusedVehicle = {
+                props: properties,
+                stops_data,
+                shape: shape_data as FocusedVehicle["shape"],
+                shape_points
+            }
+            this.updateShape();
+        }
+    }
+
+    updateShape() {
+        const source = this.map?.getSource(SourceType.TripShape) as GeoJSONSource | undefined;
+        const sourcePoints = this.map?.getSource(SourceType.TripShapeStops) as GeoJSONSource | undefined;
+        if (source && sourcePoints && this.focusedVehicle) {
+            source.setData(this.focusedVehicle.shape);
+            sourcePoints.setData(this.focusedVehicle.shape_points);
+        } else if (source && sourcePoints) {
+            source.setData(null);
+        }
+    }
     /**
      * Centers the map to a specific cluster
      * @param layerId Cluster layer idd
@@ -213,5 +285,12 @@ export class MapState {
                 zoom
             })
         }
+    }
+
+    /**
+     * @returns {boolean} True if the stops are loaded
+     */
+    isStopsLoaded(): boolean {
+        return !!this.#stopsData;
     }
 }

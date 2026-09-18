@@ -9,16 +9,18 @@
 		GeoJSONSource,
 		CircleLayer,
 		SymbolLayer,
-		CustomControl
+		CustomControl,
+		LineLayer
 	} from 'svelte-maplibre-gl';
 	import { belgiumBounds } from '$lib/constants';
 	import { onMount } from 'svelte';
 	import Header from '$lib/components/Header.svelte';
-	import { SourceType, StopsLayers, VehiclesLayers } from '$lib/enums';
+	import { SourceType, StopsLayers, TripShapeLayers, VehiclesLayers } from '$lib/enums';
 	import { DisplayControl } from '$lib/components/controls/DisplayControl';
-	import StopSidePanel from '$lib/components/StopSidePanel.svelte';
+	import SidePanel from '$lib/components/SidePanel.svelte';
 	import { SidePanelControl } from '$lib/components/controls/SidePanelControl';
 	import { MapState } from '$lib/state/MapState.svelte';
+	import LoadingView from '$lib/components/LoadingView.svelte';
 
 	let cursor = $state('default');
 
@@ -41,7 +43,7 @@
 
 <div class="flex h-screen flex-col overflow-hidden">
 	<Header>
-		{#if mapState.focusedStop.id && mapState.focusedStop.details}
+		{#if mapState.focusedStop}
 			<p class="rounded bg-(--surface-on-accent) p-2">{mapState.focusedStop.details.name}</p>
 		{:else}
 			<p class="rounded bg-(--surface-on-accent) p-2">Cliquez sur un arrêt</p>
@@ -76,7 +78,7 @@
 				id={SourceType.Stops}
 				cluster={true}
 				data={{}}
-				clusterMaxZoom={10}
+				clusterMaxZoom={12}
 				clusterRadius={40}
 			>
 				{#if mapState.showStops}
@@ -131,7 +133,7 @@
 				id={SourceType.Vehicles}
 				cluster={true}
 				data={{}}
-				clusterMaxZoom={10}
+				clusterMaxZoom={12}
 				clusterRadius={40}
 			>
 				{#if mapState.showVehicles}
@@ -194,7 +196,7 @@
 						paint={{
 							'icon-color': ['concat', '#', ['get', 'route_color']]
 						}}
-						//onclick={(e) => selectStop(map, focusedStop, StopsLayers.Points, e)}
+						onclick={(e) => mapState.selectVehicle(e)}
 						{onmouseenter}
 						{onmouseleave}
 					/>
@@ -215,6 +217,61 @@
 					/>
 				{/if}
 			</GeoJSONSource>
+			<GeoJSONSource id={SourceType.TripShape} data={{}}>
+				<LineLayer
+					id={TripShapeLayers.Border}
+					layout={{
+						'line-join': 'round',
+						'line-cap': 'round'
+					}}
+					paint={{
+						'line-color': '#000',
+						'line-width': 8,
+						'line-opacity': 0.9
+					}}
+				/>
+				<LineLayer
+					id={TripShapeLayers.Shape}
+					layout={{
+						'line-join': 'round',
+						'line-cap': 'round'
+					}}
+					paint={{
+						'line-color': ['concat', '#', ['get', 'route_color']],
+						'line-width': 5,
+						'line-opacity': 0.9
+					}}
+				/>
+			</GeoJSONSource>
+			<GeoJSONSource id={SourceType.TripShapeStops} data={{}}>
+				<CircleLayer
+					id={TripShapeLayers.StopsPoints}
+					filter={['!', ['has', 'point_count']]}
+					paint={{
+						'circle-color': '#ff8000',
+						'circle-radius': 12,
+						'circle-stroke-width': 1,
+						'circle-stroke-color': '#000'
+					}}
+					onclick={(e) => mapState.selectStop(e)}
+					{onmouseenter}
+					{onmouseleave}
+				/>
+				<SymbolLayer
+					id={TripShapeLayers.StopsPointsText}
+					filter={['!', ['has', 'point_count']]}
+					layout={{
+						'text-field': ['get', 'stop_sequence'],
+						'text-size': 14,
+						'text-allow-overlap': true
+					}}
+					paint={{
+						'text-color': '#000'
+					}}
+					{onmouseenter}
+					{onmouseleave}
+				/>
+			</GeoJSONSource>
 			<CustomControl position="top-left" control={displayControl} />
 			<ScaleControl />
 			<NavigationControl />
@@ -222,9 +279,12 @@
 		</MapLibre>
 
 		{#if mapState.showSidePanel}
-			<StopSidePanel stop={mapState.focusedStop} />
+			<SidePanel {mapState} />
 		{/if}
 	</div>
+	{#if !mapState.isStopsLoaded()}
+		<LoadingView />
+	{/if}
 </div>
 
 <style>
