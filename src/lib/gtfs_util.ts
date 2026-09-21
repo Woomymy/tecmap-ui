@@ -13,5 +13,5 @@ export function formatTime(seconds: number) {
 }
 
 export function getDelayClasses(real_time: boolean, departure_delay: number) {
-    return real_time ? departure_delay != 0 ? "text-red-300" : "text-green-300" : "text-gray-300";
+    return real_time ? departure_delay != 0 ? "text-bus-late" : "text-bus-on-time" : "text-bus-no-data";
 }

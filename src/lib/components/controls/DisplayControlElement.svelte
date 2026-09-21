@@ -9,10 +9,10 @@
     let { mapState }: Props = $props();
 </script>
 
-<div class="flex flex-row gap-2 rounded bg-white p-2 text-black">
+<div class="flex flex-row gap-2 rounded bg-bg p-2 text-fg">
 	<label
 		for="stops"
-		class="rounded border p-1 has-checked:border-none has-checked:bg-(--on-accent) has-checked:text-(--accent)"
+		class="rounded border p-1 has-checked:bg-on-accent has-checked:text-accent"
 	>
 		<input
 			id="stops"
@@ -25,7 +25,7 @@
 	</label>
 	<label
 		for="vehicles"
-		class="rounded border p-1 has-checked:border-none has-checked:bg-(--on-accent) has-checked:text-(--accent)"
+		class="rounded border p-1 has-checked:bg-on-accent has-checked:text-accent"
 	>
 		<input
 			id="vehicles"

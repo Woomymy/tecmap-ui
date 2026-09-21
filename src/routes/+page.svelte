@@ -45,35 +45,22 @@
 
 	<section id="stats" class="grid grid-cols-2 pt-10 gap-10">
 		<div>
-			<p class="stat-title">Arrêts</p>
-			<p class="stat-count">
+			<p class="font-bold">Arrêts</p>
+			<p class="text-text-accent">
 				{stops_count && stops_count.data ? stops_count.data.count : 'Inconnu'}
 			</p>
 		</div>
 		<div>
-			<p class="stat-title">Véhicules</p>
-			<p class="stat-count">
+			<p class="font-bold">Véhicules</p>
+			<p class="text-text-accent">
 				{vehicles_count && vehicles_count.data ? vehicles_count.data.count : 'Inconnu'}
 			</p>
 		</div>
 		<div>
-			<p class="stat-title">Ligne</p>
-			<p class="stat-count">
+			<p class="font-bold">Ligne</p>
+			<p class="text-text-accent">
 				{routes_count && routes_count.data ? routes_count.data.count : 'Inconnu'}
 			</p>
 		</div>
 	</section>
 </div>
-
-<style lang="postcss">
-	@reference "tailwindcss";
-	#stats div {
-        @apply text-2xl;
-        .stat-title {
-        @apply font-bold;
-		}
-		.stat-count {
-			@apply text-amber-300;
-		}
-	}
-</style>

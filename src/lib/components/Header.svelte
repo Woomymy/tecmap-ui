@@ -6,18 +6,18 @@
     let { children = null } = $props();
 </script>
 
-<header class="flex flex-row items-center gap-3 bg-(--accent) text-(--on-accent) p-2">
+<header class="flex flex-row items-center gap-3 bg-accent text-on-accent p-2">
 	<img src={logo} class="h-10" alt="Tecmap logo" />
 	<ul class="flex flex-row gap-2">
 		<li
-			class="rounded border border-s-black p-1
-            {path === '/' ? 'bg-(--on-accent) text-(--accent)' : ''}"
+			class="rounded border border-s-on-accent p-1
+            {path === '/' ? 'bg-on-accent text-accent' : ''}"
 	    >
 			<a href="/">Accueil</a>
 		</li>
 		<li
-			class="rounded border border-s-black p-1
-            {path === '/map' ? 'bg-(--on-accent) text-(--accent)' : ''}"
+			class="rounded border border-s-on-accent p-1
+            {path === '/map' ? 'bg-on-accent text-accent' : ''}"
 		>
 			<a href="/map">Carte</a>
 		</li>

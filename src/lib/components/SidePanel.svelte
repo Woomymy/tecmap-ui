@@ -3,7 +3,6 @@
 	import { LayerType, StopScheduleRelationship } from '$lib/enums';
 	import { formatDelay, formatTime, getDelayClasses } from '$lib/gtfs_util';
 	import type { MapState } from '$lib/state/MapState.svelte';
-	import { SvelteDate } from 'svelte/reactivity';
 
 	interface Props {
 		mapState: MapState;
@@ -21,7 +20,7 @@
     const nextStops = $derived(focusedVehicle?.stops_data.slice(currentStop))
 </script>
 
-<div class="flex h-[50%] flex-col gap-5 bg-(--bg) p-1 text-(--fg) md:h-full md:w-[25%]">
+<div class="flex h-[50%] flex-col gap-5 bg-bg p-1 text-fg md:h-full md:w-[25%]">
 	{#if mapState.focusedEntity === LayerType.Stops && focusedStop}
 		<section>
 			<h2 class="text-2xl">{focusedStop.details.name}</h2>
@@ -131,7 +130,7 @@
                 {#each passedStops as visit, i}
                     <!-- Skip first stop-->
                     {#if i != 0 && visit.stop_sequence != lastStop?.stop_sequence}
-                        {@render displayVisit(visit, "text-(--fg-gray)")}
+                        {@render displayVisit(visit, "text-fg-grayed")}
                     {/if}
                 {/each}
             </ul>
