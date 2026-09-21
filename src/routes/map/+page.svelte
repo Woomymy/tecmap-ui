@@ -1,3 +1,7 @@
+<svelte:head>
+	<title>TECMap - Carte</title>
+</svelte:head>
+
 <script lang="ts">
 	import 'svelte-maplibre-gl/vite';
 	import {

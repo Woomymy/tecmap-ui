@@ -1,3 +1,7 @@
+<svelte:head>
+	<title>TECMap - Accueil</title>
+</svelte:head>
+
 <script lang="ts">
 	import createClient from 'openapi-fetch';
 	import type { paths } from '$lib/api_schema';
