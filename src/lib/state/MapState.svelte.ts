@@ -38,6 +38,70 @@ export class MapState {
                 this.updateShape();
             }
         })
+
+        $effect(() => {
+            const vehicleId = this.focusedVehicle?.props.id;
+            if (!vehicleId) return;
+
+            const pollStops = async () => {
+                if (!this.focusedVehicle) return;
+                const feature = this.#vehiclesData?.data?.features.find(v => v.properties.id === vehicleId);
+
+                // Vehicle not in trip / not in gtfs rt
+                if (!feature) return;
+
+                const next_stop = feature.properties.next_stop ?? 0;
+                const tripId = feature.properties.trip_id ?? "";
+
+                let { shape, shape_points } = this.focusedVehicle;
+
+                const { data: stops_data, error: stops_error } = await this.#client.GET("/api/v1/trips/stops", {
+                    params: { query: { trip_id: tripId } }
+                });
+
+                // The vehicle has changed the trip
+                if (stops_data && tripId !== this.focusedVehicle.props.trip_id) {
+                    const { data: shape_data, error: shape_error } = await this.#client.GET("/api/v1/trips/shape", {
+                        params: { query: { trip_id: tripId } }
+                    });
+
+                    if (shape_data) {
+                        shape = shape_data as unknown as typeof shape;
+                    }
+
+                    shape_points = {
+                        "type": "FeatureCollection", "features": []
+                    };
+                    for (const stop of stops_data) {
+                        const feature = {
+                            "type": "Feature",
+                            "geometry": {
+                                "coordinates": [stop.stop_info.lon, stop.stop_info.lat],
+                                "type": "Point"
+                            },
+                            "properties": { id: stop.stop_id, stop_sequence: stop.stop_sequence, relation: stop.schedule_relationship }
+                        }
+                        shape_points.features.push(feature);
+                    }
+                }
+
+                if (stops_data && this.focusedVehicle?.props.id === vehicleId) {
+                    this.focusedVehicle = {
+                        ...this.focusedVehicle,
+                        props: {
+                            ...this.focusedVehicle.props,
+                            next_stop
+                        },
+                        shape,
+                        shape_points,
+                        stops_data
+                    };
+                }
+            };
+
+            const interval = setInterval(pollStops, 5000);
+            return () => clearInterval(interval);
+        });
     }
 
     // Runs on map component mount
@@ -220,9 +284,6 @@ export class MapState {
         const { data: shape_data, error: shape_error } = await this.#client.GET("/api/v1/trips/shape", {
             params: { query: { trip_id: properties.trip_id } }
         });
-
-
-
 
         if (stops_data && shape_data) {
             const shape_points: { type: string, features: object[] } = {
