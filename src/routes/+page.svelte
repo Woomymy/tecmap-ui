@@ -5,14 +5,28 @@
 	import { onMount } from 'svelte';
 	import Header from '$lib/components/Header.svelte';
 
-	let stops_count: Awaited<ReturnType<typeof getStopsCount>> | undefined = $state(undefined);
+	let stops_count: Awaited<ReturnType<typeof getStopsCount>> | undefined = $state();
+	let routes_count: Awaited<ReturnType<typeof getRoutesCount>> | undefined = $state();
+	let vehicles_count: Awaited<ReturnType<typeof getVehiclesCount>> | undefined = $state();
+
 	const client = createClient<paths>({ baseUrl: apiBaseUrl });
 
 	async function getStopsCount() {
 		return client.GET('/api/v1/stops/count');
 	}
+
+	async function getVehiclesCount() {
+		return client.GET('/api/v1/vehicles/count');
+	}
+
+	async function getRoutesCount() {
+		return client.GET('/api/v1/routes/count');
+	}
+
 	onMount(async () => {
 		stops_count = await getStopsCount();
+		vehicles_count = await getVehiclesCount();
+		routes_count = await getRoutesCount();
 	});
 </script>
 
@@ -34,11 +48,15 @@
 		</div>
 		<div>
 			<p class="stat-title">Véhicules</p>
-			<p class="stat-count">50</p>
+			<p class="stat-count">
+				{vehicles_count && vehicles_count.data ? vehicles_count.data.count : 'Inconnu'}
+			</p>
 		</div>
 		<div>
 			<p class="stat-title">Ligne</p>
-			<p class="stat-count">900</p>
+			<p class="stat-count">
+				{routes_count && routes_count.data ? routes_count.data.count : 'Inconnu'}
+			</p>
 		</div>
 	</section>
 </div>

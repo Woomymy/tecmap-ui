@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/routes/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the number of routes (in static GTFS) */
+        get: operations["get_routes_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/stops": {
         parameters: {
             query?: never;
@@ -140,6 +157,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vehicles/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the number of vehicles currently running (in GTFS-RT) */
+        get: operations["get_vehicles_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ws/vehicles": {
         parameters: {
             query?: never;
@@ -164,6 +198,14 @@ export interface components {
         ApiErrorResponse: {
             error: boolean;
             message: string;
+        };
+        CountResponse: {
+            /**
+             * Format: int64
+             * @description Number of items in the database
+             * @example 42
+             */
+            count: number;
         };
         DropOffType: number & (0 | 1 | 2 | 3);
         /** @description A `GeoJSON` Feature collection */
@@ -505,14 +547,6 @@ export interface components {
              */
             stop_sequence: number;
         };
-        StopsCountResponse: {
-            /**
-             * Format: int64
-             * @description Number of stops in the database
-             * @example 42
-             */
-            count: number;
-        };
         /** @description Stop details */
         StopsDetailsResponse: components["schemas"]["Stop"] & {
             /** @description The list of lines passing at a stop */
@@ -591,6 +625,35 @@ export interface operations {
             };
         };
     };
+    get_routes_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Number of routes in database */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
     get_stops_in_viewbox: {
         parameters: {
             query: {
@@ -649,7 +712,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StopsCountResponse"];
+                    "application/json": components["schemas"]["CountResponse"];
                 };
             };
             /** @description An internal error occurred */
@@ -860,6 +923,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    get_vehicles_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Number of vehicles currently running */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
                 };
             };
             /** @description An internal error occurred */
