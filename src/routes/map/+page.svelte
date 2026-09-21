@@ -42,13 +42,7 @@
 </script>
 
 <div class="flex h-screen flex-col overflow-hidden">
-	<Header>
-		{#if mapState.focusedStop}
-			<p class="rounded bg-(--surface-on-accent) p-2">{mapState.focusedStop.details.name}</p>
-		{:else}
-			<p class="rounded bg-(--surface-on-accent) p-2">Cliquez sur un arrêt</p>
-		{/if}
-	</Header>
+	<Header />
 	<div class="flex min-h-0 flex-1 flex-col md:flex-row">
 		<MapLibre
 			class="w-full flex-1"
