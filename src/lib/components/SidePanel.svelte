@@ -11,9 +11,7 @@
 
 	let displaySelection = $state('lines');
 	let { mapState }: Props = $props();
-    const now = new SvelteDate();
     let openPassedStops = $state(false);
-
 	const focusedStop = $derived(mapState.focusedStop);
 	const focusedVehicle = $derived(mapState.focusedVehicle);
 	const firstStop = $derived(focusedVehicle?.stops_data.at(0));
