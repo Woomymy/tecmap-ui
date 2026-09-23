@@ -88,10 +88,7 @@ export class MapState {
                 if (stops_data && this.focusedVehicle?.props.id === vehicleId) {
                     this.focusedVehicle = {
                         ...this.focusedVehicle,
-                        props: {
-                            ...this.focusedVehicle.props,
-                            next_stop
-                        },
+                        props: feature.properties,
                         shape,
                         shape_points,
                         stops_data

@@ -1,3 +1,4 @@
+@import url('/assets/fonts/fonts.css');
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
@@ -5,6 +6,7 @@
 
 @theme {
     --color-bg: var(--color-yellow-50);
+    --color-bg-surface: var(--color-white);
     --color-fg: var(--color-black);
     --color-fg-grayed: var(--color-gray-600);
 
@@ -16,12 +18,15 @@
     --color-bus-late: var(--color-red-600);
     --color-bus-on-time: var(--color-green-600);
     --color-bus-no-data: var(--color-gray-600);
+
+    --font-poppins: 'Poppins', sans-serif;
 }
 
 /* Overwrite for dark mode */
 @media (prefers-color-scheme: dark) {
     :root {
         --color-bg: #222;
+        --color-bg-surface: #333;
         --color-fg: var(--color-white);
         --color-fg-grayed: var(--color-gray-300);
 

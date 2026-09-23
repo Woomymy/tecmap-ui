@@ -7,7 +7,7 @@ import type { MapState } from "$lib/state/MapState.svelte";
 export class DisplayControl implements IControl {
     #map: Map | undefined;
     #container: HTMLDivElement | undefined;
-    #component: Component | undefined;
+    #component: DisplayControlElement | undefined;
     #mapState: MapState;
 
     constructor(state: MapState) {

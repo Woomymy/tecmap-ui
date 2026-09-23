@@ -8,77 +8,82 @@
 		mapState: MapState;
 	}
 
-	let displaySelection = $state('lines');
+	let expandDepartures = $state(true);
+	let expandLines = $state(true);
+	let expandPassedStops = $state(false);
+
 	let { mapState }: Props = $props();
-    let openPassedStops = $state(false);
 	const focusedStop = $derived(mapState.focusedStop);
 	const focusedVehicle = $derived(mapState.focusedVehicle);
 	const firstStop = $derived(focusedVehicle?.stops_data.at(0));
 	const lastStop = $derived(focusedVehicle?.stops_data.at(-1));
 	const currentStop = $derived(focusedVehicle?.props.next_stop ?? 0);
-    const passedStops = $derived(focusedVehicle?.stops_data.slice(0, currentStop));
-    const nextStops = $derived(focusedVehicle?.stops_data.slice(currentStop))
+	const passedStops = $derived(focusedVehicle?.stops_data.slice(0, currentStop));
+	const nextStops = $derived(focusedVehicle?.stops_data.slice(currentStop));
 </script>
 
-<div class="flex h-[50%] flex-col gap-5 bg-bg p-1 text-fg md:h-full md:w-[25%]">
+<div class="flex h-[60%] flex-col gap-5 bg-bg p-4 text-fg md:h-full md:w-[40%]">
 	{#if mapState.focusedEntity === LayerType.Stops && focusedStop}
-		<section>
-			<h2 class="text-2xl">{focusedStop.details.name}</h2>
-			<hr class="w-[50%]" />
+		<section class="text-center">
+			<h1 class="text-2xl">{focusedStop.details.name}</h1>
 			<p>{focusedStop.details.desc}</p>
+			<p>Zone {focusedStop.details.zone_id}</p>
 		</section>
-		<div class="self-center">
-			<label
-				class="border-r-2 p-5 text-xl transition-all duration-300 hover:cursor-pointer hover:underline"
-				for="lines">Lignes</label
+		<h2 class="self-center text-2xl">
+			Lignes <label class="hover:cursor-pointer" for="expand-lines">{expandLines ? '˄' : '˅'}</label
 			>
-			<label
-				class="p-5 text-xl transition-all duration-300 hover:cursor-pointer hover:underline"
-				for="visits">Passages</label
-			>
-			<input
-				class="appearance-none"
-				type="radio"
-				name="display-selection"
-				id="lines"
-				value="lines"
-				bind:group={displaySelection}
-			/>
-			<input
-				class="appearance-none"
-				type="radio"
-				name="dipslay-selection"
-				id="visits"
-				value="visits"
-				bind:group={displaySelection}
-			/>
-		</div>
-		{#if displaySelection == 'lines'}
-			<section
-				class="grid grid-cols-[1fr_4fr] items-start justify-start gap-x-2 gap-y-5 overflow-y-scroll pb-2"
-			>
+			<input class="appearance-none" type="checkbox" bind:checked={expandLines} id="expand-lines" />
+		</h2>
+		{#if expandLines}
+			<div class="flex flex-row flex-wrap items-start justify-stretch gap-2 overflow-y-scroll">
 				{#each focusedStop.details.lines as line}
-					<p
-						class="rounded p-0.5 text-right text-black"
-						style={'background-color: #' + line.route_color}
-					>
-						{line.route_short_name}
-					</p>
-					<p>{line.heading}</p>
-				{/each}
-			</section>
-		{:else}
-			<section class="h-full overflow-y-scroll pb-2">
-				<ul class="flex flex-col gap-5">
-					{#each focusedStop.next_busses as visit}
-						<li
-							class={visit.schedule_relationship === StopScheduleRelationship.Skipped
-								? 'line-through'
-								: ''}
+					<div class="rounded bg-bg-surface p-1">
+						<span
+							class="rounded p-0.5 text-right text-black"
+							style={'background-color: #' + line.route_color}
 						>
-							<span class={getDelayClasses(visit.real_time, visit.departure_delay)}
-								>{formatTime(visit.departure_time)}
-								{visit.departure_delay !== 0 ? formatDelay(visit.departure_delay) : ''}</span
+							{line.route_short_name}
+						</span>
+						<span>{line.heading}</span>
+					</div>
+				{/each}
+			</div>
+		{/if}
+		<h2 class="self-center text-2xl">
+			Départs <label class="hover:cursor-pointer" for="expand-departures"
+				>{expandDepartures ? '˄' : '˅'}</label
+			>
+			<input
+				class="appearance-none"
+				type="checkbox"
+				bind:checked={expandDepartures}
+				id="expand-departures"
+			/>
+		</h2>
+
+		{#if expandDepartures}
+			<section class="overflow-y-scroll pb-2">
+				<ul class="flex flex-col gap-5">
+					{#each focusedStop.next_busses as visit (visit.trip_id)}
+						<li
+							class={'flex flex-row items-center gap-2 bg-bg-surface p-5 ' +
+								(visit.schedule_relationship === StopScheduleRelationship.Skipped
+									? 'line-through'
+									: '')}
+						>
+							{const classes = $derived(getDelayClasses(visit.real_time, visit.departure_delay))}
+							<div class={classes}>
+								{#if visit.departure_delay === 0}
+									<p>{formatTime(visit.departure_time)}</p>
+								{:else}
+									<p class="line-through">
+										{formatTime(visit.departure_time - visit.departure_delay)}
+									</p>
+									<p>{formatTime(visit.departure_time)}</p>
+								{/if}
+							</div>
+							<span class={`${classes} text-center`}>
+								{formatDelay(visit.departure_delay, visit.schedule_relationship)}</span
 							>
 							<span
 								style={'background-color: #' + visit.route_color}
@@ -91,8 +96,8 @@
 			</section>
 		{/if}
 	{:else if focusedVehicle}
-		<section>
-			<h2 class="text-xl">
+		<section class="flex flex-col items-center gap-2">
+			<h2 class="rounded bg-bg-surface p-2 text-2xl">
 				<span
 					class="rounded p-0.5 text-right text-black"
 					style={'background-color: #' + focusedVehicle.props.route_color}
@@ -101,52 +106,78 @@
 				</span>
 				{lastStop?.stop_info.name}
 			</h2>
-			<p>Véhicule {focusedVehicle.props.id}</p>
+			<p>
+				<span class="rounded bg-bg-surface p-1">{focusedVehicle.props.id}</span>
+				<span>·</span>
+				<span class="rounded bg-bg-surface p-1">{focusedVehicle.props.speed} km/h</span>
+			</p>
 		</section>
-		<section class="h-full overflow-y-scroll pb-2">
-			<h2 class="text-2xl">Arrêts</h2>
-            
-			{#snippet displayVisit(visit: components["schemas"]["RealtimeStopDto"], extclass: string = "")}
+		<section class="flex h-full flex-col gap-2 overflow-y-scroll pb-2">
+			<h2 class="self-center p-2 text-2xl">Arrêts</h2>
+
+			{#snippet displayVisit(
+				visit: components['schemas']['RealtimeStopDto'],
+				extclass: string = ''
+			)}
 				<li
-					class={`${extclass} ` + (visit.schedule_relationship === StopScheduleRelationship.Skipped
-						? 'line-through'
-						: '')}
+					class={extclass +
+						' flex flex-row items-center gap-2 p-5 ' +
+						(visit.schedule_relationship === StopScheduleRelationship.Skipped
+							? 'line-through'
+							: '')}
 				>
-					<span class={getDelayClasses(visit.real_time, visit.departure_delay)}
-						>{formatTime(visit.departure_time)}
-						{visit.departure_delay !== 0 ? formatDelay(visit.departure_delay) : ''}</span
+					{const classes = $derived(getDelayClasses(visit.real_time, visit.departure_delay))}
+					<div class={classes + ''}>
+						{#if visit.departure_delay === 0}
+							<p>{formatTime(visit.departure_time)}</p>
+						{:else}
+							<p class="line-through">
+								{formatTime(visit.departure_time - visit.departure_delay)}
+							</p>
+							<p>{formatTime(visit.departure_time)}</p>
+						{/if}
+					</div>
+					<span class={classes + ' text-center'}>
+						{formatDelay(visit.departure_delay, visit.schedule_relationship)}</span
 					>
 					<span>{visit.stop_info.name}</span>
 				</li>
 			{/snippet}
-            <ul>
-                {@render displayVisit(firstStop!!)}
-            </ul>
-            <label for="open-stops" class="cursor-pointer text-xl">Arrêts intermédiaires: {(passedStops?.length ?? 0) - 1}  {openPassedStops ? "⌃" : "⌄"}</label>
-            <input type="checkbox" id="open-stops" class="appearance-none" bind:checked={openPassedStops}>
-            {#if openPassedStops}
-            <ul>
-
-                {#each passedStops as visit, i}
-                    <!-- Skip first stop-->
-                    {#if i != 0 && visit.stop_sequence != lastStop?.stop_sequence}
-                        {@render displayVisit(visit, "text-fg-grayed")}
-                    {/if}
-                {/each}
-            </ul>
-            {/if}
-			<ul>
-				{#each nextStops as visit}
-                    {#if visit.stop_sequence != lastStop?.stop_sequence}
-                        {@render displayVisit(visit)}
-                    {/if}
+			<ul class="rounded bg-bg-surface">
+				{@render displayVisit(firstStop!!)}
+			</ul>
+			<label for="open-stops" class="cursor-pointer self-center text-2xl"
+				>Arrêts intermédiaires: {(passedStops?.length ?? 0) - 1}
+				{expandPassedStops ? '⌃' : '⌄'}</label
+			>
+			<input
+				type="checkbox"
+				id="open-stops"
+				class="appearance-none"
+				bind:checked={expandPassedStops}
+			/>
+			{#if expandPassedStops}
+				<ul class="rounded bg-bg-surface">
+					{#each passedStops as visit, i}
+						<!-- Skip first stop-->
+						{#if i != 0 && visit.stop_sequence != lastStop?.stop_sequence}
+							{@render displayVisit(visit, 'text-fg-grayed')}
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+			<ul class="rounded bg-bg-surface">
+				{#each nextStops as visit (visit.stop_sequence)}
+					{#if visit.stop_sequence != lastStop?.stop_sequence}
+						{@render displayVisit(visit)}
+					{/if}
 				{/each}
 			</ul>
-            <ul>
-                {@render displayVisit(lastStop!!)}
-            </ul>
+			<ul class="rounded bg-bg-surface">
+				{@render displayVisit(lastStop!!)}
+			</ul>
 		</section>
 	{:else}
-		<p class="mt-5">Sélectionnez d'abbord un arrêt ou un véhicule</p>
+		<p class="mt-5 text-center text-xl">Sélectionnez un arrêt ou un véhicule</p>
 	{/if}
 </div>

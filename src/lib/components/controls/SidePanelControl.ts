@@ -7,7 +7,7 @@ import type { MapState } from "$lib/state/MapState.svelte";
 export class SidePanelControl implements IControl {
     #map: Map | undefined;
     #container: HTMLDivElement | undefined;
-    #component: Component | undefined;
+    #component: SidePanelElement | undefined;
     #state: MapState;
 
     constructor(state: MapState) {

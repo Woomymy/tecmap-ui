@@ -8,6 +8,7 @@
 	import { apiBaseUrl } from '$lib/constants';
 	import { onMount } from 'svelte';
 	import Header from '$lib/components/Header.svelte';
+	import { goto } from '$app/navigation';
 
 	let stops_count: Awaited<ReturnType<typeof getStopsCount>> | undefined = $state();
 	let routes_count: Awaited<ReturnType<typeof getRoutesCount>> | undefined = $state();
@@ -36,14 +37,20 @@
 
 <Header />
 
-<div class="m-5">
-	<h1 class="text-3xl"><b>TECMap</b></h1>
+<div class="m-5 text-xl">
+	<h1 class="text-7xl font-poppins font-extrabold">TECMap</h1>
 
-	<hr class="mt-10 mb-10 w-[25%]" />
-	<p>Carte temps réel des bus LETEC</p>
-	<p>Ce projet n'est pas lié à LETEC et se base sur les données opendata</p>
+	<p class="mt-5">Suivrez en temps réel la position des bus <b>LETEC</b></p>
+	<p>Affichez l'itinéraire, les prochains passages à un arrêt, ...</p>
+	<p class="italic">Ce projet n'est pas affilié à LETEC et est basé sur les données Open Data</p>
 
-	<section id="stats" class="grid grid-cols-2 pt-10 gap-10">
+	<button
+		onclick={() => goto('/map')}
+		class="bg-accent text-on-accent rounded p-4 text-2xl hover:border mt-5 hover:cursor-pointer"
+	>Ouvrir la carte →</button>
+
+	<h2 class="text-5xl text-center mt-5 mb-5">Statistiques</h2>
+	<section id="stats" class="grid grid-cols-2 md:grid-cols-3 text-3xl pt-10 gap-10">
 		<div>
 			<p class="font-bold">Arrêts</p>
 			<p class="text-text-accent">
@@ -51,13 +58,13 @@
 			</p>
 		</div>
 		<div>
-			<p class="font-bold">Véhicules</p>
+			<p class="font-bold">Véhicules en circulation</p>
 			<p class="text-text-accent">
 				{vehicles_count && vehicles_count.data ? vehicles_count.data.count : 'Inconnu'}
 			</p>
 		</div>
 		<div>
-			<p class="font-bold">Ligne</p>
+			<p class="font-bold">Lignes</p>
 			<p class="text-text-accent">
 				{routes_count && routes_count.data ? routes_count.data.count : 'Inconnu'}
 			</p>

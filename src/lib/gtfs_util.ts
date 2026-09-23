@@ -1,8 +1,21 @@
-export function formatDelay(seconds: number) {
-    const sign = seconds > 0 ? "+" : "";
-    const minutes = Math.floor(seconds / 60);
+import { StopScheduleRelationship } from "./enums";
 
-    return `${sign}${minutes} min.`
+/**
+ * Formats delay informations (x min, On time, cancelled, ...)
+ * @param seconds 
+ * @returns 
+ */
+export function formatDelay(seconds: number, scheduleRelationship: StopScheduleRelationship): string {
+    if (scheduleRelationship === StopScheduleRelationship.Skipped) {
+        return "Annulé"
+    } else if (seconds === 0) {
+        return "À l'heure"
+    } else {
+        const sign = seconds > 0 ? "+" : "";
+        const minutes = Math.floor(seconds / 60);
+        
+        return `${sign}${minutes} min.`
+    }
 }
 
 export function formatTime(seconds: number) {
