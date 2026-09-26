@@ -1,18 +1,26 @@
 import type { components, paths } from "$lib/api_schema";
 import { apiBaseUrl, belgiumBounds } from "$lib/constants";
-import { LayerType, SourceType, StopsLayers, VehiclesLayers } from "$lib/enums";
+import { AppParams, LayerType, SourceType, StopsLayers, VehiclesLayers } from "$lib/enums";
 import type { GeoJSONSource, Map, MapMouseEvent } from "maplibre-gl";
 import createClient, { type Client } from "openapi-fetch";
 import arrow from '$lib/assets/arrow.svg'
 import type { FocusedStop, FocusedVehicle } from "$lib/states";
+import { SvelteURLSearchParams } from "svelte/reactivity";
+import { afterNavigate, goto } from "$app/navigation";
+import { page } from "$app/state";
+import { untrack } from "svelte";
 
 export class MapState {
+    appParams: SvelteURLSearchParams
     selectedLayer = $state(LayerType.Stops);
     showSidePanel = $state(false);
 
     focusedEntity: LayerType = $derived(this.selectedLayer)
-    focusedStop: FocusedStop | undefined = $state();
-    focusedVehicle: FocusedVehicle | undefined = $state();
+    focusedStop: FocusedStop | null | undefined = $state();
+    focusedVehicle: FocusedVehicle | null | undefined = $state();
+
+    focusedVehicleError: string | undefined = $state();
+    focusedStopError: string | undefined = $state();
 
     map: Map | undefined = $state.raw();
     #client: Client<paths>;
@@ -24,8 +32,27 @@ export class MapState {
     #stopsData: Awaited<ReturnType<typeof this.fetchStops>> | undefined = $state();
     #vehiclesData: Awaited<ReturnType<typeof this.fetchVehicles>> | undefined = $state();
 
-    constructor() {
-        this.#client = createClient({ baseUrl: apiBaseUrl })
+    constructor(urlParams: URLSearchParams) {
+        this.appParams = $state(new SvelteURLSearchParams(urlParams));
+        this.#client = createClient({ baseUrl: apiBaseUrl });
+
+        /** Navigation effects */
+        afterNavigate(() => {
+            const pageParams = page.url.searchParams.toString();
+            const appParams = untrack(() => this.appParams.toString());
+            if (pageParams !== appParams) {
+                this.appParams = new SvelteURLSearchParams(page.url.searchParams)
+            }
+        })
+
+        $effect(() => {
+            // Update page params from app params
+            const pageParams = untrack(() => page.url.searchParams.toString());
+            const appParams = this.appParams.toString();
+            if (pageParams !== appParams) {
+                goto(`?${appParams}`);
+            }
+        })
 
         $effect(() => {
             if (this.#vehiclesData) {
@@ -40,39 +67,111 @@ export class MapState {
         })
 
         $effect(() => {
-            const vehicleId = this.focusedVehicle?.props.id;
-            if (!vehicleId) return;
+            const stopId = this.appParams.get(AppParams.focusedStopId)
+            if (!stopId) {
+                this.focusedStop = null;
+                return;
+            }
+
+            const feature = this.getStopById(stopId);
+            if (!feature) return;
+
+            const aborter = new AbortController();
+
+            Promise.all([
+                this.#client.GET("/api/v1/stops/details", {
+                    params: { query: { stop_id: stopId } },
+                    signal: aborter.signal
+                }),
+                this.#client.GET("/api/v1/stops/next_busses", {
+                    params: { query: { stop_id: stopId } },
+                    signal: aborter.signal
+                })
+            ]).then(([
+                { data: details, error: details_error }, { data: next_busses, error: next_busses_error }
+            ]) => {
+                if (details_error) {
+                    this.focusedStopError = "Impossible de récupérer les détails de l'arrêt";
+                    return;
+                }
+
+                if (next_busses_error) {
+                    this.focusedStopError = "Impossible de récupérer la liste des prochains bus à l'arrêt";
+                    return;
+                }
+
+                if (details && this.appParams.get(AppParams.focusedStopId) === stopId) {
+                    this.focusedStop = {
+                        id: details.id,
+                        details,
+                        next_busses
+                    }
+                    const { lon, lat } = this.focusedStop.details;
+                    if (lon && lat) {
+                        this.map?.easeTo({
+                            center: [lon, lat],
+                            zoom: 15
+                        })
+                    }
+                }
+            }).catch(() => { });
+
+            return () => aborter.abort();
+        })
+
+        $effect(() => {
+            const vehicleId = this.appParams.get(AppParams.focusedVehicleId)
+            if (!vehicleId) {
+                this.focusedVehicle = null;
+                return;
+            }
+
+            const abortController = new AbortController();
 
             const pollStops = async () => {
-                if (!this.focusedVehicle) return;
-                const feature = this.#vehiclesData?.data?.features.find(v => v.properties.id === vehicleId);
+                const feature = this.getVehicleById(vehicleId)
 
                 // Vehicle not in trip / not in gtfs rt
-                if (!feature) return;
+                if (!feature) {
+                    this.focusedVehicleError = "Impossible de trouver le véhicule!";
+                    return;
+                };
 
-                const next_stop = feature.properties.next_stop ?? 0;
                 const tripId = feature.properties.trip_id ?? "";
 
-                let { shape, shape_points } = this.focusedVehicle;
-
-                const { data: stops_data, error: stops_error } = await this.#client.GET("/api/v1/trips/stops", {
-                    params: { query: { trip_id: tripId } }
+                const { data: trip_stops, error: stops_error } = await this.#client.GET("/api/v1/trips/stops", {
+                    params: { query: { trip_id: tripId } },
+                    signal: abortController.signal
                 });
 
+                if (stops_error) {
+                    this.focusedVehicleError = "Impossible de lister les arrêts du véhicule!";
+                    return;
+                }
+
+                let shape: components["schemas"]["GeoJsonFeatureCollection_ShapeProperties"] | null = null;
+                let shape_points: { type: string, features: object[] } = {
+                    "type": "FeatureCollection", "features": []
+                };
+
+                if (this.focusedVehicle) {
+                    shape = this.focusedVehicle.shape;
+                    shape_points = this.focusedVehicle.shape_points;
+                }
+
                 // The vehicle has changed the trip
-                if (stops_data && tripId !== this.focusedVehicle.props.trip_id) {
+                if (trip_stops && (tripId !== this.focusedVehicle?.props.trip_id || !this.focusedVehicle)) {
                     const { data: shape_data, error: shape_error } = await this.#client.GET("/api/v1/trips/shape", {
-                        params: { query: { trip_id: tripId } }
+                        params: { query: { trip_id: tripId } },
+                        signal: abortController.signal
                     });
 
                     if (shape_data) {
                         shape = shape_data as unknown as typeof shape;
                     }
 
-                    shape_points = {
-                        "type": "FeatureCollection", "features": []
-                    };
-                    for (const stop of stops_data) {
+                    shape_points.features = [];
+                    for (const stop of trip_stops) {
                         const feature = {
                             "type": "Feature",
                             "geometry": {
@@ -85,19 +184,32 @@ export class MapState {
                     }
                 }
 
-                if (stops_data && this.focusedVehicle?.props.id === vehicleId) {
+                if (trip_stops && shape && this.appParams.get(AppParams.focusedVehicleId) === vehicleId) {
+                    // Focus only if the vehicle was not already followed or id was changed
+                    const shouldFocus = !this.focusedVehicle || this.focusedVehicle.props.id !== vehicleId;
+                    this.focusedVehicleError = undefined;
                     this.focusedVehicle = {
                         ...this.focusedVehicle,
                         props: feature.properties,
                         shape,
                         shape_points,
-                        stops_data
+                        stops_data: trip_stops
                     };
+
+                    if (shouldFocus) {
+                        this.focusSelectedVehicle();
+                    }
                 }
             };
 
+            // Premier appel automatique
+            pollStops().catch(() => { })
+
             const interval = setInterval(pollStops, 5000);
-            return () => clearInterval(interval);
+            return () => {
+                clearInterval(interval)
+                abortController.abort();
+            };
         });
     }
 
@@ -211,6 +323,14 @@ export class MapState {
         }
     }
 
+    getStopById(id: string) {
+        return this.#stopsData?.data?.features.find(s => s.properties.id === id)
+    }
+
+    getVehicleById(id: string) {
+        return this.#vehiclesData?.data?.features.find(v => v.properties.id === id);
+    }
+
     async loadImages() {
         await this.#loadSvg(this.map, 'arrow', arrow);
     }
@@ -242,22 +362,8 @@ export class MapState {
 
         if (!feat) return;
 
-        const stop_id = feat.properties.id;
-        const { data, error } = await this.#client.GET("/api/v1/stops/details", {
-            params: { query: { stop_id } }
-        });
-
-        const { data: next_data, error: next_error } = await this.#client.GET("/api/v1/stops/next_busses", {
-            params: { query: { stop_id } }
-        });
-
-        if (data) {
-            this.focusedStop = {
-                id: data.id,
-                details: data,
-                next_busses: next_data
-            }
-        }
+        this.appParams.delete(AppParams.focusedVehicleId);
+        this.appParams.set(AppParams.focusedStopId, feat.properties.id);
     }
 
     /**
@@ -272,39 +378,11 @@ export class MapState {
         const feat = feats[0];
 
         if (!feat) return;
+
         const properties = feat.properties as components["schemas"]["GeoJsonFeature_VehiclePointProperties_PointGeometry"]["properties"];
 
-        const { data: stops_data, error: stops_error } = await this.#client.GET("/api/v1/trips/stops", {
-            params: { query: { trip_id: properties.trip_id } }
-        });
-
-        const { data: shape_data, error: shape_error } = await this.#client.GET("/api/v1/trips/shape", {
-            params: { query: { trip_id: properties.trip_id } }
-        });
-
-        if (stops_data && shape_data) {
-            const shape_points: { type: string, features: object[] } = {
-                "type": "FeatureCollection", "features": []
-            };
-            for (const stop of stops_data) {
-                const feature = {
-                    "type": "Feature",
-                    "geometry": {
-                        "coordinates": [stop.stop_info.lon, stop.stop_info.lat],
-                        "type": "Point"
-                    },
-                    "properties": { id: stop.stop_id, stop_sequence: stop.stop_sequence, relation: stop.schedule_relationship }
-                }
-                shape_points.features.push(feature);
-            }
-            this.focusedVehicle = {
-                props: properties,
-                stops_data,
-                shape: shape_data as FocusedVehicle["shape"],
-                shape_points
-            }
-            this.updateShape();
-        }
+        this.appParams.delete(AppParams.focusedStopId);
+        this.appParams.set(AppParams.focusedVehicleId, properties.id);
     }
 
     updateShape() {
@@ -342,6 +420,17 @@ export class MapState {
                 center: feat.geometry.coordinates,
                 zoom
             })
+        }
+    }
+
+    focusSelectedVehicle() {
+        if (this.focusedVehicle) {
+            const { lon, lat } = this.focusedVehicle.props;
+
+            this.map?.easeTo({
+                center: [lon, lat],
+                zoom: 15
+            });
         }
     }
 

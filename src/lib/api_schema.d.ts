@@ -328,6 +328,16 @@ export interface components {
                 /** @description True if the vehicle is stopped */
                 is_stopped: boolean;
                 /**
+                 * Format: double
+                 * @description The current latitude of the vehicle
+                 */
+                lat: number;
+                /**
+                 * Format: double
+                 * @description The current longitude of the vehicle
+                 */
+                lon: number;
+                /**
                  * Format: int32
                  * @description The current stop sequence of the vehicle
                  * @example 2
@@ -567,6 +577,16 @@ export interface components {
             id: string;
             /** @description True if the vehicle is stopped */
             is_stopped: boolean;
+            /**
+             * Format: double
+             * @description The current latitude of the vehicle
+             */
+            lat: number;
+            /**
+             * Format: double
+             * @description The current longitude of the vehicle
+             */
+            lon: number;
             /**
              * Format: int32
              * @description The current stop sequence of the vehicle

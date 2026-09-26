@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type components } from '$lib/api_schema';
-	import { LayerType, StopScheduleRelationship } from '$lib/enums';
+	import { AppParams, LayerType, StopScheduleRelationship } from '$lib/enums';
 	import { formatDelay, formatTime, getDelayClasses } from '$lib/gtfs_util';
 	import type { MapState } from '$lib/state/MapState.svelte';
 
@@ -13,6 +13,14 @@
 	let expandPassedStops = $state(false);
 
 	let { mapState }: Props = $props();
+	const hasError = $derived.by(() => {
+		if (mapState.appParams.get(AppParams.focusedStopId)) {
+			return !!mapState.focusedStopError;
+		} else if (mapState.appParams.get(AppParams.focusedVehicleId)) {
+			return !!mapState.focusedVehicleError;
+		}
+	});
+
 	const focusedStop = $derived(mapState.focusedStop);
 	const focusedVehicle = $derived(mapState.focusedVehicle);
 	const firstStop = $derived(focusedVehicle?.stops_data.at(0));
@@ -23,7 +31,15 @@
 </script>
 
 <div class="flex h-[60%] flex-col gap-5 bg-bg p-4 text-fg md:h-full md:w-[40%]">
-	{#if mapState.focusedEntity === LayerType.Stops && focusedStop}
+	{#if hasError && mapState.focusedStopError}
+		<p>{mapState.focusedStopError}</p>
+	{/if}
+
+	{#if hasError && mapState.focusedVehicleError}
+		<p>{mapState.focusedVehicleError}</p>
+	{/if}
+
+	{#if !hasError && focusedStop}
 		<section class="text-center">
 			<h1 class="text-2xl">{focusedStop.details.name}</h1>
 			<p>{focusedStop.details.desc}</p>
@@ -95,17 +111,21 @@
 				</ul>
 			</section>
 		{/if}
-	{:else if focusedVehicle}
+	{:else if !hasError && focusedVehicle}
 		<section class="flex flex-col items-center gap-2">
-			<h2 class="rounded bg-bg-surface p-2 text-2xl">
-				<span
-					class="rounded p-0.5 text-right text-black"
-					style={'background-color: #' + focusedVehicle.props.route_color}
+			<div class="flex flex-row gap-5 text-center text-2xl">
+				<h2 class="rounded bg-bg-surface p-2">
+					<span
+						class="rounded p-0.5 text-right text-black"
+						style={'background-color: #' + focusedVehicle.props.route_color}
+					>
+						{focusedVehicle.props.route_short_name}
+					</span>
+					{lastStop?.stop_info.name}
+				</h2>
+				<button class="rounded bg-bg-surface p-2" onclick={() => { mapState.focusSelectedVehicle() }}>-></button
 				>
-					{focusedVehicle.props.route_short_name}
-				</span>
-				{lastStop?.stop_info.name}
-			</h2>
+			</div>
 			<p>
 				<span class="rounded bg-bg-surface p-1">{focusedVehicle.props.id}</span>
 				<span>·</span>

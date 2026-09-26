@@ -37,3 +37,8 @@ export enum StopScheduleRelationship {
     NoData = 2,
     Unscheduled = 3
 }
+
+export enum AppParams {
+    focusedVehicleId = "focusedVehicleId",
+    focusedStopId = "focusedStopId"
+}

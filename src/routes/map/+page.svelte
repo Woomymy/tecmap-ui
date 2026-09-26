@@ -1,7 +1,3 @@
-<svelte:head>
-	<title>TECMap - Carte</title>
-</svelte:head>
-
 <script lang="ts">
 	import 'svelte-maplibre-gl/vite';
 	import {
@@ -25,11 +21,11 @@
 	import { SidePanelControl } from '$lib/components/controls/SidePanelControl';
 	import { MapState } from '$lib/state/MapState.svelte';
 	import LoadingView from '$lib/components/LoadingView.svelte';
+	import { page } from '$app/state';
 
 	let cursor = $state('default');
 
-	const mapState = new MapState();
-
+	const mapState = new MapState(page.url.searchParams);
 	const displayControl = new DisplayControl(mapState);
 	const sidePanelControl = new SidePanelControl(mapState);
 
@@ -44,6 +40,10 @@
 		cursor = 'default';
 	}
 </script>
+
+<svelte:head>
+	<title>TECMap - Carte</title>
+</svelte:head>
 
 <div class="flex h-screen flex-col overflow-hidden">
 	<Header />
