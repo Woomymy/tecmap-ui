@@ -1,8 +1,22 @@
 <script lang="ts">
 	import { type components } from '$lib/api_schema';
-	import { AppParams, LayerType, StopScheduleRelationship } from '$lib/enums';
+	import { AppParams, LayerType, RouteType, StopScheduleRelationship } from '$lib/enums';
 	import { formatDelay, formatTime, getDelayClasses } from '$lib/gtfs_util';
 	import type { MapState } from '$lib/state/MapState.svelte';
+	import {
+		ArrowRight,
+		Bus,
+		BusFront,
+		ChevronDown,
+		ChevronUp,
+		Gauge,
+		Rss,
+		Slash,
+		TrainFrontTunnel,
+		TramFront,
+		X
+	} from '@lucide/svelte';
+	import Crosshair from '@lucide/svelte/icons/crosshair';
 
 	interface Props {
 		mapState: MapState;
@@ -45,9 +59,14 @@
 			<p>{focusedStop.details.desc}</p>
 			<p>Zone {focusedStop.details.zone_id}</p>
 		</section>
-		<h2 class="self-center text-2xl">
-			Lignes <label class="hover:cursor-pointer" for="expand-lines">{expandLines ? '˄' : '˅'}</label
-			>
+		<h2 class="inline-flex items-center gap-2 self-center text-2xl">
+			Lignes <label class="hover:cursor-pointer" for="expand-lines">
+				{#if expandLines}
+					<ChevronUp />
+				{:else}
+					<ChevronDown />
+				{/if}
+			</label>
 			<input class="appearance-none" type="checkbox" bind:checked={expandLines} id="expand-lines" />
 		</h2>
 		{#if expandLines}
@@ -65,10 +84,14 @@
 				{/each}
 			</div>
 		{/if}
-		<h2 class="self-center text-2xl">
-			Départs <label class="hover:cursor-pointer" for="expand-departures"
-				>{expandDepartures ? '˄' : '˅'}</label
-			>
+		<h2 class="inline-flex items-center gap-2 self-center text-2xl">
+			Départs <label class="hover:cursor-pointer" for="expand-departures">
+				{#if expandDepartures}
+					<ChevronUp />
+				{:else}
+					<ChevronDown />
+				{/if}
+			</label>
 			<input
 				class="appearance-none"
 				type="checkbox"
@@ -87,6 +110,13 @@
 									? 'line-through'
 									: '')}
 						>
+							{#if visit.real_time}
+								<Rss color={'#85aff2'} />
+							{:else}
+								<Slash>
+									<Rss />
+								</Slash>
+							{/if}
 							{const classes = $derived(getDelayClasses(visit.real_time, visit.departure_delay))}
 							<div class={classes}>
 								{#if visit.departure_delay === 0}
@@ -113,7 +143,7 @@
 		{/if}
 	{:else if !hasError && focusedVehicle}
 		<section class="flex flex-col items-center gap-2">
-			<div class="flex flex-row gap-5 text-center text-2xl">
+			<div class="flex flex-row gap-2 text-center text-2xl">
 				<h2 class="rounded bg-bg-surface p-2">
 					<span
 						class="rounded p-0.5 text-right text-black"
@@ -123,14 +153,40 @@
 					</span>
 					{lastStop?.stop_info.name}
 				</h2>
-				<button class="rounded bg-bg-surface p-2" onclick={() => { mapState.focusSelectedVehicle() }}>-></button
+				<button
+					class="cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-2"
+					onclick={() => {
+						mapState.focusSelectedVehicle();
+					}}
 				>
+					<Crosshair />
+				</button>
+				<button
+					onclick={() => {
+						mapState.unfocusVehicle();
+					}}
+					class="cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-2"
+				>
+					<X />
+				</button>
 			</div>
-			<p>
-				<span class="rounded bg-bg-surface p-1">{focusedVehicle.props.id}</span>
+			<div class="inline-flex items-center gap-2">
+				<span class="inline-flex gap-1 rounded bg-bg-surface p-1">
+					{#if focusedVehicle.props.route_type === RouteType.Tram}
+						<TramFront />
+					{:else if focusedVehicle.props.route_type === RouteType.Metro}
+						<TrainFrontTunnel />
+					{:else}
+						<BusFront />
+					{/if}
+					<span>{focusedVehicle.props.id}</span>
+				</span>
 				<span>·</span>
-				<span class="rounded bg-bg-surface p-1">{focusedVehicle.props.speed} km/h</span>
-			</p>
+				<span class="inline-flex gap-1 rounded bg-bg-surface p-1">
+					<Gauge />
+					{focusedVehicle.props.speed} km/h
+				</span>
+			</div>
 		</section>
 		<section class="flex h-full flex-col gap-2 overflow-y-scroll pb-2">
 			<h2 class="self-center p-2 text-2xl">Arrêts</h2>
@@ -161,15 +217,27 @@
 						{formatDelay(visit.departure_delay, visit.schedule_relationship)}</span
 					>
 					<span>{visit.stop_info.name}</span>
+					<button
+						class="ml-auto cursor-pointer self-center rounded border border-bg-surface-border bg-bg-surface"
+						onclick={() => {mapState.appParams.set(AppParams.focusedStopId, visit.stop_id)}}
+					>
+						<ArrowRight />
+					</button>
 				</li>
 			{/snippet}
 			<ul class="rounded bg-bg-surface">
 				{@render displayVisit(firstStop!!)}
 			</ul>
-			<label for="open-stops" class="cursor-pointer self-center text-2xl"
+			<label
+				for="open-stops"
+				class="inline-flex cursor-pointer items-center gap-2 self-center text-2xl"
 				>Arrêts intermédiaires: {(passedStops?.length ?? 0) - 1}
-				{expandPassedStops ? '⌃' : '⌄'}</label
-			>
+				{#if expandPassedStops}
+					<ChevronUp />
+				{:else}
+					<ChevronDown />
+				{/if}
+			</label>
 			<input
 				type="checkbox"
 				id="open-stops"

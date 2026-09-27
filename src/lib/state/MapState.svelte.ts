@@ -124,6 +124,7 @@ export class MapState {
             const vehicleId = this.appParams.get(AppParams.focusedVehicleId)
             if (!vehicleId) {
                 this.focusedVehicle = null;
+                this.updateShape();
                 return;
             }
 
@@ -390,11 +391,14 @@ export class MapState {
     updateShape() {
         const source = this.map?.getSource(SourceType.TripShape) as GeoJSONSource | undefined;
         const sourcePoints = this.map?.getSource(SourceType.TripShapeStops) as GeoJSONSource | undefined;
+
         if (source && sourcePoints && this.focusedVehicle) {
             source.setData(this.focusedVehicle.shape);
             sourcePoints.setData(this.focusedVehicle.shape_points);
         } else if (source && sourcePoints) {
-            source.setData(null);
+            const emptyGeoJson = { type: "FeatureCollection", features: [] };
+            source.setData(emptyGeoJson);
+            sourcePoints.setData(emptyGeoJson);
         }
     }
     /**
@@ -441,5 +445,9 @@ export class MapState {
      */
     isStopsLoaded(): boolean {
         return !!this.#stopsData;
+    }
+
+    unfocusVehicle() {
+        this.appParams.delete(AppParams.focusedVehicleId);
     }
 }

@@ -7,6 +7,7 @@
 @theme {
     --color-bg: var(--color-yellow-50);
     --color-bg-surface: var(--color-white);
+    --color-bg-surface-border: var(--color-gray-400);
     --color-fg: var(--color-black);
     --color-fg-grayed: var(--color-gray-600);
 
@@ -27,6 +28,7 @@
     :root {
         --color-bg: #222;
         --color-bg-surface: #333;
+        --color-bg-surface-border: #666;
         --color-fg: var(--color-white);
         --color-fg-grayed: var(--color-gray-300);
 

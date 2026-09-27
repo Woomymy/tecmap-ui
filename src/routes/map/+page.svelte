@@ -10,7 +10,8 @@
 		CircleLayer,
 		SymbolLayer,
 		CustomControl,
-		LineLayer
+		LineLayer,
+		GeolocateControl
 	} from 'svelte-maplibre-gl';
 	import { belgiumBounds } from '$lib/constants';
 	import { onMount } from 'svelte';
@@ -294,6 +295,7 @@
 			<ScaleControl />
 			<NavigationControl />
 			<CustomControl position="top-right" control={sidePanelControl} />
+			<GeolocateControl />
 		</MapLibre>
 
 		{#if mapState.showSidePanel}
