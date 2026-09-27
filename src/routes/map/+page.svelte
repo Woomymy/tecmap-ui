@@ -272,7 +272,7 @@
 						'circle-stroke-width': 1,
 						'circle-stroke-color': '#000'
 					}}
-					onclick={(e) => mapState.selectStop(e)}
+					onclick={(e) => mapState.selectStop(e, TripShapeLayers.StopsPoints)}
 					{onmouseenter}
 					{onmouseleave}
 				/>

@@ -31,6 +31,8 @@ export enum TripShapeLayers {
     StopsPointsText = "trip-shape-stops-points-text"
 }
 
+export type AnyLayer = StopsLayers | VehiclesLayers | TripShapeLayers;
+
 export enum StopScheduleRelationship {
     Scheduled = 0,
     Skipped = 1,

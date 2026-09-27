@@ -1,6 +1,6 @@
 import type { components, paths } from "$lib/api_schema";
 import { apiBaseUrl, belgiumBounds } from "$lib/constants";
-import { AppParams, LayerType, SourceType, StopsLayers, VehiclesLayers } from "$lib/enums";
+import { AppParams, LayerType, SourceType, StopsLayers, TripShapeLayers, VehiclesLayers, type AnyLayer } from "$lib/enums";
 import type { GeoJSONSource, Map, MapMouseEvent } from "maplibre-gl";
 import createClient, { type Client } from "openapi-fetch";
 import arrowBus from '$lib/assets/arrow-bus.svg'
@@ -365,10 +365,10 @@ export class MapState {
      * @param e Click event
      * @returns 
      */
-    async selectStop(e: MapMouseEvent) {
+    async selectStop(e: MapMouseEvent, layer: AnyLayer = StopsLayers.Points) {
         if (!this.map) return;
         const feats = this.map.queryRenderedFeatures(e.point, {
-            layers: [StopsLayers.Points]
+            layers: [layer]
         });
         const feat = feats[0];
 
