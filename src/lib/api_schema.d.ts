@@ -353,6 +353,8 @@ export interface components {
                  * @example 365a
                  */
                 route_short_name: string;
+                /** @description Type of route (tram, bus, metro, ...) */
+                route_type: components["schemas"]["RouteType"];
                 /**
                  * Format: float
                  * @description Current speed of the vehicle in km/h
@@ -408,6 +410,8 @@ export interface components {
             /** @description Informations about the stop */
             stop_info: components["schemas"]["Stop"];
         };
+        /** @description GTFS Route type (metro, tram, bus) */
+        RouteType: number & (0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 11 | 12);
         /** @description Properties (color, id) of a GTFS shape */
         ShapeProperties: {
             /**
@@ -603,6 +607,8 @@ export interface components {
              * @example 365a
              */
             route_short_name: string;
+            /** @description Type of route (tram, bus, metro, ...) */
+            route_type: components["schemas"]["RouteType"];
             /**
              * Format: float
              * @description Current speed of the vehicle in km/h

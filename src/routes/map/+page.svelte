@@ -15,7 +15,7 @@
 	import { belgiumBounds } from '$lib/constants';
 	import { onMount } from 'svelte';
 	import Header from '$lib/components/Header.svelte';
-	import { SourceType, StopsLayers, TripShapeLayers, VehiclesLayers } from '$lib/enums';
+	import { RouteType, SourceType, StopsLayers, TripShapeLayers, VehiclesLayers } from '$lib/enums';
 	import { DisplayControl } from '$lib/components/controls/DisplayControl';
 	import SidePanel from '$lib/components/SidePanel.svelte';
 	import { SidePanelControl } from '$lib/components/controls/SidePanelControl';
@@ -171,10 +171,20 @@
 						id={VehiclesLayers.PointsBorders}
 						filter={['!', ['has', 'point_count']]}
 						layout={{
-							'icon-image': 'arrow',
+							'icon-image': [
+								"match",
+								["get", "route_type"],
+								RouteType.Bus,
+								"arrow-bus",
+								RouteType.Tram,
+								"arrow-tram",
+								RouteType.Metro,
+								"arrow-tram",
+								"arrow-bus"
+							],
 							'icon-allow-overlap': true,
 							'icon-rotate': ['get', 'bearing'],
-							'icon-size': 0.9,
+							'icon-size': 0.22,
 							'icon-rotation-alignment': 'map'
 						}}
 						paint={{
@@ -185,10 +195,20 @@
 						id={VehiclesLayers.Points}
 						filter={['!', ['has', 'point_count']]}
 						layout={{
-							'icon-image': 'arrow',
+							'icon-image': [
+								"match",
+								["get", "route_type"],
+								RouteType.Bus,
+								"arrow-bus",
+								RouteType.Tram,
+								"arrow-tram",
+								RouteType.Metro,
+								"arrow-tram",
+								"arrow-bus"
+							],
 							'icon-allow-overlap': true,
 							'icon-rotate': ['get', 'bearing'],
-							'icon-size': 0.8,
+							'icon-size': 0.2,
 							'icon-rotation-alignment': 'map'
 						}}
 						paint={{

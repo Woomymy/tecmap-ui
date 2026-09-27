@@ -38,6 +38,20 @@ export enum StopScheduleRelationship {
     Unscheduled = 3
 }
 
+/// GTFS Route type (metro, tram, bus)
+export enum RouteType {
+    Tram,
+    Metro,
+    Rail,
+    Bus,
+    Boat,
+    CableTram,
+    CableCar,
+    Funicular,
+    TrolleyBus = 11,
+    Monorail,
+}
+
 export enum AppParams {
     focusedVehicleId = "focusedVehicleId",
     focusedStopId = "focusedStopId"

@@ -3,7 +3,8 @@ import { apiBaseUrl, belgiumBounds } from "$lib/constants";
 import { AppParams, LayerType, SourceType, StopsLayers, VehiclesLayers } from "$lib/enums";
 import type { GeoJSONSource, Map, MapMouseEvent } from "maplibre-gl";
 import createClient, { type Client } from "openapi-fetch";
-import arrow from '$lib/assets/arrow.svg'
+import arrowBus from '$lib/assets/arrow-bus.svg'
+import arrowTram from '$lib/assets/arrow-tram.svg'
 import type { FocusedStop, FocusedVehicle } from "$lib/states";
 import { SvelteURLSearchParams } from "svelte/reactivity";
 import { afterNavigate, goto } from "$app/navigation";
@@ -332,7 +333,8 @@ export class MapState {
     }
 
     async loadImages() {
-        await this.#loadSvg(this.map, 'arrow', arrow);
+        await this.#loadSvg(this.map, 'arrow-bus', arrowBus);
+        await this.#loadSvg(this.map, 'arrow-tram', arrowTram)
     }
 
     async #loadSvg(map: Map | undefined, name: string, url: string) {
@@ -342,7 +344,7 @@ export class MapState {
         const img = new Image(512, 512);
         img.onload = () => {
             if (map && !map.getImage(name)) {
-                map.addImage(name, img, { sdf: true, pixelRatio: 8 });
+                map.addImage(name, img, { sdf: true, pixelRatio: 2 });
             }
         };
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
