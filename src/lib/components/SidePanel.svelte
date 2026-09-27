@@ -5,7 +5,6 @@
 	import type { MapState } from '$lib/state/MapState.svelte';
 	import {
 		ArrowRight,
-		Bus,
 		BusFront,
 		ChevronDown,
 		ChevronUp,
@@ -136,6 +135,24 @@
 								class="rounded p-0.5 text-black">{visit.route_short_name}</span
 							>
 							<span>{visit.trip_last_stop_name}</span>
+							{#if visit.real_time}
+								{const visitVehicle = $derived(mapState.getVehicleByTripId(visit.trip_id))}
+								{#if visitVehicle}
+									<button
+										class="ml-auto inline-flex gap-2 rounded border border-bg-surface-border bg-bg p-2 cursor-pointer"
+										onclick={() => { mapState.focusVehicle(visitVehicle.properties.id) }}
+									>
+										{#if visitVehicle.properties.route_type === RouteType.Tram}
+											<TramFront />
+										{:else if visitVehicle.properties.route_type === RouteType.Metro}
+											<TrainFrontTunnel />
+										{:else}
+											<BusFront />
+										{/if}
+										{visitVehicle.properties.id}
+									</button>
+								{/if}
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -219,7 +236,9 @@
 					<span>{visit.stop_info.name}</span>
 					<button
 						class="ml-auto cursor-pointer self-center rounded border border-bg-surface-border bg-bg-surface"
-						onclick={() => {mapState.appParams.set(AppParams.focusedStopId, visit.stop_id)}}
+						onclick={() => {
+							mapState.focusStop(visit.stop_id)
+						}}
 					>
 						<ArrowRight />
 					</button>

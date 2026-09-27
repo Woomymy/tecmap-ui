@@ -333,6 +333,10 @@ export class MapState {
         return this.#vehiclesData?.data?.features.find(v => v.properties.id === id);
     }
 
+    getVehicleByTripId(tripId: string) {
+        return this.#vehiclesData?.data?.features.find(v => v.properties.trip_id === tripId);
+    }
+
     async loadImages() {
         await this.#loadSvg(this.map, 'arrow-bus', arrowBus);
         await this.#loadSvg(this.map, 'arrow-tram', arrowTram)
@@ -351,6 +355,11 @@ export class MapState {
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
     }
 
+    focusStop(id: string) {
+        this.appParams.delete(AppParams.focusedVehicleId);
+        this.appParams.set(AppParams.focusedStopId, id);
+    }
+
     /**
      * Selects a stop for the side panel
      * @param e Click event
@@ -365,8 +374,12 @@ export class MapState {
 
         if (!feat) return;
 
-        this.appParams.delete(AppParams.focusedVehicleId);
-        this.appParams.set(AppParams.focusedStopId, feat.properties.id);
+        this.focusStop(feat.properties.id);
+    }
+
+    focusVehicle(id: string) {
+        this.appParams.delete(AppParams.focusedStopId);
+        this.appParams.set(AppParams.focusedVehicleId, id);
     }
 
     /**
@@ -384,8 +397,7 @@ export class MapState {
 
         const properties = feat.properties as components["schemas"]["GeoJsonFeature_VehiclePointProperties_PointGeometry"]["properties"];
 
-        this.appParams.delete(AppParams.focusedStopId);
-        this.appParams.set(AppParams.focusedVehicleId, properties.id);
+        this.focusVehicle(properties.id);
     }
 
     updateShape() {
