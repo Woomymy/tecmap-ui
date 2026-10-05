@@ -1,0 +1,5 @@
+:80 {
+    root * /app
+    try_files {path} /app.html
+    file_server
+}
