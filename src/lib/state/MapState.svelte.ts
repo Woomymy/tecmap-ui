@@ -1,26 +1,15 @@
 import type { components, paths } from '$lib/api_schema';
 import { apiBaseUrl, belgiumBounds } from '$lib/constants';
-import {
-  AppParams,
-  LayerType,
-  SourceType,
-  StopsLayers,
-  VehiclesLayers,
-  type AnyLayer
-} from '$lib/enums';
+import { LayerType, SourceType, StopsLayers, VehiclesLayers, type AnyLayer } from '$lib/enums';
 import type { GeoJSONSource, Map, MapMouseEvent } from 'maplibre-gl';
 import createClient, { type Client } from 'openapi-fetch';
 import arrowBus from '$lib/assets/arrow-bus.svg';
 import arrowTram from '$lib/assets/arrow-tram.svg';
 import type { FocusedStop, FocusedVehicle } from '$lib/states';
-import { SvelteURLSearchParams } from 'svelte/reactivity';
-import { afterNavigate, goto } from '$app/navigation';
-import { page } from '$app/state';
-import { untrack } from 'svelte';
-import { resolve } from '$app/paths';
+import { AppParams, AppParamsKeys } from './AppParams.svelte';
 
 export class MapState {
-  appParams: SvelteURLSearchParams;
+  appParams: AppParams;
   selectedLayer = $state(LayerType.Stops);
   showSidePanel = $state(false);
 
@@ -41,27 +30,9 @@ export class MapState {
   #stopsData: Awaited<ReturnType<typeof this.fetchStops>> | undefined = $state();
   #vehiclesData: Awaited<ReturnType<typeof this.fetchVehicles>> | undefined = $state();
 
-  constructor(urlParams: URLSearchParams) {
-    this.appParams = $state(new SvelteURLSearchParams(urlParams));
+  constructor(_urlParams: URLSearchParams) {
+    this.appParams = new AppParams();
     this.#client = createClient({ baseUrl: apiBaseUrl });
-
-    /** Navigation effects */
-    afterNavigate(() => {
-      const pageParams = page.url.searchParams.toString();
-      const appParams = untrack(() => this.appParams.toString());
-      if (pageParams !== appParams) {
-        this.appParams = new SvelteURLSearchParams(page.url.searchParams);
-      }
-    });
-
-    $effect(() => {
-      // Update page params from app params
-      const pageParams = untrack(() => page.url.searchParams.toString());
-      const appParams = this.appParams.toString();
-      if (pageParams !== appParams) {
-        goto(resolve(`/map?${appParams}`));
-      }
-    });
 
     $effect(() => {
       if (this.#vehiclesData) {
@@ -76,7 +47,7 @@ export class MapState {
     });
 
     $effect(() => {
-      const stopId = this.appParams.get(AppParams.focusedStopId);
+      const stopId = this.appParams.get(AppParamsKeys.focusedStopId);
       if (!stopId) {
         this.focusedStop = null;
         return;
@@ -113,7 +84,7 @@ export class MapState {
               return;
             }
 
-            if (details && this.appParams.get(AppParams.focusedStopId) === stopId) {
+            if (details && this.appParams.get(AppParamsKeys.focusedStopId) === stopId) {
               this.focusedStop = {
                 id: details.id,
                 details,
@@ -135,7 +106,7 @@ export class MapState {
     });
 
     $effect(() => {
-      const vehicleId = this.appParams.get(AppParams.focusedVehicleId);
+      const vehicleId = this.appParams.get(AppParamsKeys.focusedVehicleId);
       if (!vehicleId) {
         this.focusedVehicle = null;
         this.updateShape();
@@ -208,7 +179,11 @@ export class MapState {
           }
         }
 
-        if (trip_stops && shape && this.appParams.get(AppParams.focusedVehicleId) === vehicleId) {
+        if (
+          trip_stops &&
+          shape &&
+          this.appParams.get(AppParamsKeys.focusedVehicleId) === vehicleId
+        ) {
           // Focus only if the vehicle was not already followed or id was changed
           const shouldFocus = !this.focusedVehicle || this.focusedVehicle.props.id !== vehicleId;
           this.focusedVehicleError = undefined;
@@ -378,11 +353,6 @@ export class MapState {
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
   }
 
-  focusStop(id: string) {
-    this.appParams.delete(AppParams.focusedVehicleId);
-    this.appParams.set(AppParams.focusedStopId, id);
-  }
-
   /**
    * Selects a stop for the side panel
    * @param e Click event
@@ -397,12 +367,7 @@ export class MapState {
 
     if (!feat) return;
 
-    this.focusStop(feat.properties.id);
-  }
-
-  focusVehicle(id: string) {
-    this.appParams.delete(AppParams.focusedStopId);
-    this.appParams.set(AppParams.focusedVehicleId, id);
+    this.appParams.focusStop(feat.properties.id);
   }
 
   /**
@@ -421,7 +386,7 @@ export class MapState {
     const properties =
       feat.properties as components['schemas']['GeoJsonFeature_VehiclePointProperties_PointGeometry']['properties'];
 
-    this.focusVehicle(properties.id);
+    this.appParams.focusVehicle(properties.id);
   }
 
   updateShape() {
@@ -485,6 +450,6 @@ export class MapState {
   }
 
   unfocusVehicle() {
-    this.appParams.delete(AppParams.focusedVehicleId);
+    this.appParams.delete(AppParamsKeys.focusedVehicleId);
   }
 }

@@ -23,12 +23,14 @@
   import { MapState } from '$lib/state/MapState.svelte';
   import LoadingView from '$lib/components/LoadingView.svelte';
   import { page } from '$app/state';
+  import { HistoryControl } from '$lib/components/controls/HistoryControl';
 
   let cursor = $state('default');
 
   const mapState = new MapState(page.url.searchParams);
   const displayControl = new DisplayControl(mapState);
   const sidePanelControl = new SidePanelControl(mapState);
+  const historyControl = new HistoryControl(mapState);
 
   onMount(async () => {
     await mapState.onMount();
@@ -296,6 +298,7 @@
       <NavigationControl />
       <CustomControl position="top-right" control={sidePanelControl} />
       <GeolocateControl />
+      <CustomControl position="top-left" control={historyControl} />
     </MapLibre>
 
     {#if mapState.showSidePanel}

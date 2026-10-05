@@ -61,8 +61,3 @@ export enum LocationType {
   GenericNode,
   BoardingArea
 }
-
-export enum AppParams {
-  focusedVehicleId = 'focusedVehicleId',
-  focusedStopId = 'focusedStopId'
-}

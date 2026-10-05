@@ -1,7 +1,8 @@
 <script lang="ts">
   import { type components } from '$lib/api_schema';
-  import { AppParams, RouteType, StopScheduleRelationship } from '$lib/enums';
+  import { RouteType, StopScheduleRelationship } from '$lib/enums';
   import { formatDelay, formatTime, getDelayClasses } from '$lib/gtfs_util';
+  import { AppParamsKeys } from '$lib/state/AppParams.svelte';
   import type { MapState } from '$lib/state/MapState.svelte';
   import {
     ArrowRight,
@@ -29,9 +30,9 @@
 
   let { mapState }: Props = $props();
   const hasError = $derived.by(() => {
-    if (mapState.appParams.get(AppParams.focusedStopId)) {
+    if (mapState.appParams.get(AppParamsKeys.focusedStopId)) {
       return !!mapState.focusedStopError;
-    } else if (mapState.appParams.get(AppParams.focusedVehicleId)) {
+    } else if (mapState.appParams.get(AppParamsKeys.focusedVehicleId)) {
       return !!mapState.focusedVehicleError;
     }
   });
@@ -159,7 +160,7 @@
                   <button
                     class="ml-auto inline-flex cursor-pointer gap-2 rounded border border-bg-surface-border bg-bg p-2"
                     onclick={() => {
-                      mapState.focusVehicle(visitVehicle.properties.id);
+                      mapState.appParams.focusVehicle(visitVehicle.properties.id);
                     }}
                   >
                     {#if visitVehicle.properties.route_type === RouteType.Tram}
@@ -257,7 +258,7 @@
           <button
             class="ml-auto cursor-pointer self-center rounded border border-bg-surface-border bg-bg-surface"
             onclick={() => {
-              mapState.focusStop(visit.stop_id);
+              mapState.appParams.focusStop(visit.stop_id);
             }}
           >
             <ArrowRight />
