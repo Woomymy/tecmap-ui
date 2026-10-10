@@ -3,7 +3,6 @@
   import type { paths } from '$lib/api_schema';
   import { apiBaseUrl } from '$lib/constants';
   import { onMount } from 'svelte';
-  import Header from '$lib/components/Header.svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
@@ -35,8 +34,6 @@
 <svelte:head>
   <title>TECMap - Accueil</title>
 </svelte:head>
-
-<Header />
 
 <div class="m-5 text-xl">
   <h1 class="font-poppins text-7xl font-extrabold">TECMap</h1>

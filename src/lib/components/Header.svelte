@@ -7,8 +7,8 @@
   let { children = null } = $props();
 </script>
 
-<header class="flex flex-row items-center gap-3 bg-accent p-2 text-on-accent">
-  <img src={logo} class="h-10" alt="Tecmap logo" />
+<header class="z-20 flex flex-row items-center gap-3 bg-accent p-2 text-on-accent">
+  <img src={logo} class="hidden h-10 md:block" alt="Tecmap logo" />
   <ul class="flex flex-row gap-2">
     <li
       class="rounded border border-s-on-accent p-1

@@ -11,7 +11,6 @@ import { AppParams, AppParamsKeys } from './AppParams.svelte';
 export class MapState {
   appParams: AppParams;
   selectedLayer = $state(LayerType.Stops);
-  showSidePanel = $state(false);
 
   focusedEntity: LayerType = $derived(this.selectedLayer);
   focusedStop: FocusedStop | null | undefined = $state();
