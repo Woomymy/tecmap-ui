@@ -9,6 +9,7 @@
     BusFront,
     ChevronDown,
     ChevronUp,
+    Crosshair,
     Gauge,
     Info,
     MapPinned,
@@ -20,7 +21,6 @@
     TramFront,
     X
   } from '@lucide/svelte';
-  import Crosshair from '@lucide/svelte/icons/crosshair';
 
   interface Props {
     mapState: MapState;
@@ -39,15 +39,6 @@
     }
   });
 
-  let heightVh = $state(60);
-
-  const maxHeight = 95;
-  const minHeight = 0;
-
-  let isDragging = $state(false);
-  let startY = 0;
-  let startHeight = 0;
-
   const focusedStop = $derived(mapState.focusedStop);
   const focusedVehicle = $derived(mapState.focusedVehicle);
   const firstStop = $derived(focusedVehicle?.stops_data.at(0));
@@ -55,66 +46,9 @@
   const currentStop = $derived(focusedVehicle?.props.next_stop ?? 0);
   const passedStops = $derived(focusedVehicle?.stops_data.slice(0, currentStop));
   const nextStops = $derived(focusedVehicle?.stops_data.slice(currentStop));
-
-  function onPointerMove(e: PointerEvent) {
-    if (!isDragging) return;
-    const deltaY = startY - e.clientY;
-    const vhDelta = (deltaY / window.innerHeight) * 100;
-    heightVh = Math.min(Math.max(minHeight, startHeight + vhDelta), maxHeight);
-  }
-
-  function onPointerDown(e: PointerEvent) {
-    isDragging = true;
-    startY = e.clientY;
-    startHeight = heightVh;
-    (e.target as HTMLDivElement).setPointerCapture(e.pointerId);
-  }
-  function onPointerUp(e: PointerEvent) {
-    if (!isDragging) return;
-    isDragging = false;
-    (e.target as HTMLDivElement).releasePointerCapture(e.pointerId);
-
-    // Snap to the borders
-    if (heightVh > 75) {
-      heightVh = startHeight > heightVh ? 75 : maxHeight;
-    } else if (heightVh < 25) {
-      heightVh = startHeight > heightVh ? minHeight : 25;
-    }
-  }
 </script>
 
-<div
-  class="flex flex-col gap-5 overflow-hidden bg-bg p-4 text-fg md:h-full md:w-[40%]"
-  style={`height: ${heightVh}dvh;`}
->
-  <div
-    id="anchor"
-    class="align-center flex shrink-0 justify-end gap-5 md:hidden"
-    aria-roledescription="Resize the panel"
-    role="region"
-    onpointerdown={onPointerDown}
-    onpointerup={onPointerUp}
-    onpointermove={onPointerMove}
-    onpointercancel={onPointerUp}
-  >
-    <div class="h-2 w-full cursor-grab touch-none self-center rounded-2xl bg-fg"></div>
-    <div class="inline-flex gap-2">
-      <Minimize
-        size={36}
-        class="cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-0.5"
-        onclick={() => {
-          heightVh = minHeight;
-        }}
-      />
-      <Maximize
-        size={36}
-        class="cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-0.5"
-        onclick={() => {
-          heightVh = maxHeight;
-        }}
-      />
-    </div>
-  </div>
+<div class="flex flex-col gap-5 overflow-hidden bg-bg p-4 text-fg md:h-full md:w-[40%]">
   {#if hasError && mapState.focusedStopError}
     <p>{mapState.focusedStopError}</p>
   {/if}
@@ -374,6 +308,6 @@
       </ul>
     </section>
   {:else}
-    <p class="mt-5 text-center text-xl">Sélectionnez un arrêt ou un véhicule</p>
+    <p class="text-center text-xl">Sélectionnez un arrêt ou un véhicule</p>
   {/if}
 </div>

@@ -5,7 +5,7 @@
   let { children } = $props();
 </script>
 
-<div class="flex h-screen flex-col overflow-hidden">
+<div class="flex h-full flex-col overflow-hidden">
   <Header />
 
   <div class="order-first flex min-h-0 flex-1 flex-col md:order-0">
@@ -17,5 +17,7 @@
   :global(body),
   :global(html) {
     height: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-top: env(safe-area-inset-top);
   }
 </style>
