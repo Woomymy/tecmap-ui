@@ -1,12 +1,12 @@
 <script lang="ts">
-  import Header from '$lib/components/Header.svelte';
+  import NavBar from '$lib/components/NavBar.svelte';
   import './layout.css';
 
   let { children } = $props();
 </script>
 
 <div class="flex h-full flex-col overflow-hidden">
-  <Header />
+  <NavBar />
 
   <div class="order-first flex min-h-0 flex-1 flex-col md:order-0">
     {@render children()}

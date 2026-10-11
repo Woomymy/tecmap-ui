@@ -36,7 +36,7 @@
     {/if}
   </header>
 {:else}
-  <header class="z-20 flex flex-row items-center bg-bg-surface p-2 text-accent">
+  <nav class="z-20 flex flex-row items-center bg-bg-surface p-2 text-accent">
     <ul class="flex w-full flex-row justify-around gap-2">
       <li class="flex cursor-pointer flex-col items-center">
         <a class="flex flex-col items-center" href={resolve('/')}>
@@ -55,5 +55,5 @@
         </a>
       </li>
     </ul>
-  </header>
+  </nav>
 {/if}
