@@ -1,8 +1,8 @@
 import { SvelteMap } from 'svelte/reactivity';
 
 export enum AppParamsKeys {
-  focusedVehicleId = 'focusedVehicleId',
-  focusedStopId = 'focusedStopId'
+  selectedVehicleId = 'selectedVehicleId',
+  selectedStopId = 'selectedStopId'
 }
 
 type AppParamsSnapshot = [AppParamsKeys, string][];
@@ -68,15 +68,24 @@ export class AppParams {
     }
   }
 
-  focusVehicle(vehicleId: string) {
-    this.params.delete(AppParamsKeys.focusedStopId);
-    this.params.set(AppParamsKeys.focusedVehicleId, vehicleId);
+  selectVehicle(id: string | null) {
+    this.params.delete(AppParamsKeys.selectedStopId);
+    if (id) {
+      this.params.set(AppParamsKeys.selectedVehicleId, id);
+    } else {
+      this.params.delete(AppParamsKeys.selectedVehicleId);
+    }
     this.pushState();
   }
 
-  focusStop(stopId: string) {
-    this.params.delete(AppParamsKeys.focusedVehicleId);
-    this.params.set(AppParamsKeys.focusedStopId, stopId);
+  selectStop(id: string | null) {
+    this.params.delete(AppParamsKeys.selectedVehicleId);
+
+    if (id) {
+      this.params.set(AppParamsKeys.selectedStopId, id);
+    } else {
+      this.params.delete(AppParamsKeys.selectedStopId);
+    }
     this.pushState();
   }
 }

@@ -20,12 +20,11 @@
   import SidePanel from '$lib/components/SidePanel.svelte';
   import { MapState } from '$lib/state/MapState.svelte';
   import LoadingView from '$lib/components/LoadingView.svelte';
-  import { page } from '$app/state';
   import { HistoryControl } from '$lib/components/controls/HistoryControl';
 
   let cursor = $state('default');
 
-  const mapState = new MapState(page.url.searchParams);
+  const mapState = new MapState();
   const displayControl = new DisplayControl(mapState);
   const historyControl = new HistoryControl(mapState);
 
@@ -119,7 +118,7 @@
             'circle-stroke-width': 1,
             'circle-stroke-color': '#000'
           }}
-          onclick={(e) => mapState.selectStop(e)}
+          onclick={(e) => mapState.handleStopClick(e)}
           {onmouseenter}
           {onmouseleave}
         />
@@ -212,7 +211,7 @@
           paint={{
             'icon-color': ['concat', '#', ['get', 'route_color']]
           }}
-          onclick={(e) => mapState.selectVehicle(e)}
+          onclick={(e) => mapState.handleVehicleClick(e)}
           {onmouseenter}
           {onmouseleave}
         />
@@ -269,7 +268,7 @@
           'circle-stroke-width': 1,
           'circle-stroke-color': '#000'
         }}
-        onclick={(e) => mapState.selectStop(e, TripShapeLayers.StopsPoints)}
+        onclick={(e) => mapState.handleStopClick(e, TripShapeLayers.StopsPoints)}
         {onmouseenter}
         {onmouseleave}
       />
@@ -297,6 +296,6 @@
 
   <SidePanel {mapState} />
 </div>
-{#if !mapState.isStopsLoaded()}
+{#if !mapState.stopsLoaded}
   <LoadingView />
 {/if}
