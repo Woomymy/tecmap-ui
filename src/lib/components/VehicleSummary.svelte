@@ -21,8 +21,7 @@
   const nextStops = $derived(selectedVehicle?.stops_data.slice(currentStop));
 
   const delayClass = $derived(
-    nextStop &&
-      getDelayClasses(nextStop.real_time, nextStop.departure_delay).replace('text-', 'bg-')
+    nextStop && getDelayClasses(nextStop.real_time, nextStop.departure_delay, true)
   );
 </script>
 

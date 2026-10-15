@@ -23,7 +23,7 @@
         </p>
         <p>
           {const classes = $derived(
-            getDelayClasses(nextVisit.real_time, nextVisit.departure_delay).replace('text-', 'bg-')
+            getDelayClasses(nextVisit.real_time, nextVisit.departure_delay, true)
           )}
           <span class={`${classes === 'bg-bus-no-data' ? 'bg-fg' : classes} rounded p-0.5 text-bg`}
             >{formatTime(nextVisit.departure_time)}</span

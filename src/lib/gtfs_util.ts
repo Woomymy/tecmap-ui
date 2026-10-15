@@ -28,10 +28,16 @@ export function formatTime(seconds: number) {
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
 }
 
-export function getDelayClasses(real_time: boolean, departure_delay: number) {
+export function getDelayClasses(real_time: boolean, departure_delay: number, bg: boolean = false) {
   return real_time
     ? departure_delay != 0
-      ? 'text-bus-late'
-      : 'text-bus-on-time'
-    : 'text-bus-no-data';
+      ? bg
+        ? 'bg-bus-late'
+        : 'text-bus-late'
+      : bg
+        ? 'bg-bus-on-time'
+        : 'text-bus-on-time'
+    : bg
+      ? 'bg-bus-no-data'
+      : 'text-bus-no-data';
 }
