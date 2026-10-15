@@ -25,7 +25,7 @@
     onclick={() => {
       showFab = !showFab;
     }}
-    class="relative cursor-pointer rounded-2xl bg-accent p-2 text-on-accent shadow-sm/50 hover:bg-accent md:p-4"
+    class="relative cursor-pointer rounded-2xl bg-accent p-4 text-on-accent shadow-sm/50 hover:bg-accent"
   >
     <Funnel size={20} class={`${showFab ? 'rotate-45' : ''} transition`} />
   </button>
