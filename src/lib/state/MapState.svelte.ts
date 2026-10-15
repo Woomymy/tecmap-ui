@@ -53,56 +53,64 @@ export class MapState {
         return;
       }
 
-      const feature = this.getStopById(stopId);
-      if (!feature) return;
+      const abortController = new AbortController();
+      const pollStops = () => {
+        const feature = this.getStopById(stopId);
+        if (!feature) return;
 
-      const aborter = new AbortController();
+        Promise.all([
+          this.#client.GET('/api/v1/stops/details', {
+            params: { query: { stop_id: stopId } },
+            signal: abortController.signal
+          }),
+          this.#client.GET('/api/v1/stops/next_busses', {
+            params: { query: { stop_id: stopId } },
+            signal: abortController.signal
+          })
+        ])
+          .then(
+            ([
+              { data: details, error: details_error },
+              { data: next_busses, error: next_busses_error }
+            ]) => {
+              if (details_error) {
+                this.selectedStopError = "Impossible de récupérer les détails de l'arrêt";
+                return;
+              }
 
-      Promise.all([
-        this.#client.GET('/api/v1/stops/details', {
-          params: { query: { stop_id: stopId } },
-          signal: aborter.signal
-        }),
-        this.#client.GET('/api/v1/stops/next_busses', {
-          params: { query: { stop_id: stopId } },
-          signal: aborter.signal
-        })
-      ])
-        .then(
-          ([
-            { data: details, error: details_error },
-            { data: next_busses, error: next_busses_error }
-          ]) => {
-            if (details_error) {
-              this.selectedStopError = "Impossible de récupérer les détails de l'arrêt";
-              return;
-            }
+              if (next_busses_error) {
+                this.selectedVehicleError =
+                  "Impossible de récupérer la liste des prochains bus à l'arrêt";
+                return;
+              }
 
-            if (next_busses_error) {
-              this.selectedVehicleError =
-                "Impossible de récupérer la liste des prochains bus à l'arrêt";
-              return;
-            }
-
-            if (details && this.appParams.get(AppParamsKeys.selectedStopId) === stopId) {
-              this.selectedStop = {
-                id: details.id,
-                details,
-                next_busses
-              };
-              const { lon, lat } = this.selectedStop.details;
-              if (lon && lat) {
-                this.map?.easeTo({
-                  center: [lon, lat],
-                  zoom: 15
-                });
+              if (details && this.appParams.get(AppParamsKeys.selectedStopId) === stopId) {
+                this.selectedStop = {
+                  id: details.id,
+                  details,
+                  next_busses
+                };
+                const { lon, lat } = this.selectedStop.details;
+                if (lon && lat) {
+                  this.map?.easeTo({
+                    center: [lon, lat],
+                    zoom: 15
+                  });
+                }
               }
             }
-          }
-        )
-        .catch(() => {});
+          )
+          .catch(() => {});
+      };
 
-      return () => aborter.abort();
+      pollStops();
+
+      const id = setInterval(pollStops, 15000);
+
+      return () => {
+        clearInterval(id);
+        abortController.abort();
+      };
     });
 
     $effect(() => {
