@@ -24,7 +24,9 @@
   let shouldExpand = $state(false);
 </script>
 
-<div class="flex flex-col gap-5 overflow-hidden bg-bg p-2 text-fg md:h-full md:w-[40%] md:p-4">
+<div
+  class="flex flex-col gap-5 overflow-hidden bg-bg p-2 text-fg md:h-full md:w-[40%] md:p-4 [:not(:has(*))]:hidden"
+>
   {#if hasError && mapState.selectedStopError}
     <p>{mapState.selectedStopError}</p>
   {/if}
