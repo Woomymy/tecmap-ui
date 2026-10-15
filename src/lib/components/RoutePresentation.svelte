@@ -32,7 +32,7 @@
     <div class="flex justify-around gap-2">
       <h1 class="rounded bg-bg-surface p-2 text-2xl">{selectedStop.details.name}</h1>
       <button
-        class="cursor-pointer rounded border border-bg-surface-border bg-bg-surface p-2"
+        class="cursor-pointer rounded border border-bg-surface-border bg-bg-surface p-2 md:hidden"
         onclick={() => {
           minimizeParent();
         }}><Minimize /></button
