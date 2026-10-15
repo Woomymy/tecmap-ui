@@ -287,7 +287,7 @@
         {onmouseleave}
       />
     </GeoJSONSource>
-    <CustomControl position="top-left" control={displayControl} />
+    <CustomControl position="bottom-right" control={displayControl} />
     <ScaleControl />
     <NavigationControl />
     <GeolocateControl />
