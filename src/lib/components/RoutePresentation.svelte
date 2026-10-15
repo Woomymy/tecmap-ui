@@ -8,6 +8,7 @@
     ChevronUp,
     Info,
     MapPinned,
+    Minimize,
     Rss,
     Slash,
     TrainFrontTunnel,
@@ -16,18 +17,27 @@
 
   interface Props {
     mapState: MapState;
+    minimizeParent: () => void;
   }
 
   let expandLines = $state(true);
   let expandDepartures = $state(true);
-  let { mapState }: Props = $props();
+  let { mapState, minimizeParent }: Props = $props();
 
   let selectedStop = $derived(mapState.selectedStop);
 </script>
 
 {#if selectedStop}
   <section class="flex flex-col items-center gap-2">
-    <h1 class="rounded bg-bg-surface p-2 text-2xl">{selectedStop.details.name}</h1>
+    <div class="flex justify-around gap-2">
+      <h1 class="rounded bg-bg-surface p-2 text-2xl">{selectedStop.details.name}</h1>
+      <button
+        class="cursor-pointer rounded border border-bg-surface-border bg-bg-surface p-2"
+        onclick={() => {
+          minimizeParent();
+        }}><Minimize /></button
+      >
+    </div>
     {#if !!selectedStop?.details.desc}
       <p class="rounded bg-bg-surface p-2">{selectedStop.details.desc}</p>
     {/if}

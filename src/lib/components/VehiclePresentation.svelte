@@ -10,6 +10,7 @@
     ChevronUp,
     Crosshair,
     Gauge,
+    Minimize,
     TrainFrontTunnel,
     TramFront,
     X
@@ -17,9 +18,10 @@
 
   interface Props {
     mapState: MapState;
+    minimizeParent: () => void;
   }
 
-  let { mapState }: Props = $props();
+  let { mapState, minimizeParent }: Props = $props();
 
   let selectedVehicle = $derived(mapState.selectedVehicle);
 
@@ -83,14 +85,24 @@
       >
         <Crosshair />
       </button>
-      <button
-        onclick={() => {
-          mapState.appParams.selectVehicle(null);
-        }}
-        class="cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-2"
-      >
-        <X />
-      </button>
+      <div class="flex flex-col justify-around gap-2">
+        <button
+          class="grow cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-2 md:hidden"
+          onclick={() => {
+            minimizeParent();
+          }}
+        >
+          <Minimize />
+        </button>
+        <button
+          onclick={() => {
+            mapState.appParams.selectVehicle(null);
+          }}
+          class="grow cursor-pointer rounded border-2 border-bg-surface-border bg-bg-surface p-2"
+        >
+          <X />
+        </button>
+      </div>
     </div>
     <div class="inline-flex items-center gap-2">
       <span class="inline-flex gap-1 rounded bg-bg-surface p-1">
