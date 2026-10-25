@@ -3,8 +3,6 @@
   import {
     MapLibre,
     NavigationControl,
-    RasterTileSource,
-    RasterLayer,
     ScaleControl,
     GeoJSONSource,
     CircleLayer,
@@ -22,8 +20,11 @@
   import LoadingView from '$lib/components/LoadingView.svelte';
   import { HistoryControl } from '$lib/components/controls/HistoryControl';
 
+  import { MediaQuery } from 'svelte/reactivity';
+
   let cursor = $state('default');
 
+  const isDark = new MediaQuery('prefers-color-scheme: dark');
   const mapState = new MapState();
   const displayControl = new DisplayControl(mapState);
   const historyControl = new HistoryControl(mapState);
@@ -46,8 +47,9 @@
 
 <div class="flex min-h-0 flex-1 flex-col md:flex-row">
   <MapLibre
+    style={`https://tiles.openfreemap.org/styles/${isDark.current ? 'dark' : 'liberty'}`}
     class="w-full flex-1"
-    zoom={2}
+    bind:zoom={mapState.zoomLevel}
     bind:map={mapState.map}
     center={[4.67, 50.64]}
     bounds={[
@@ -60,15 +62,6 @@
     ]}
     {cursor}
   >
-    <RasterTileSource
-      tiles={['https://tile.openstreetmap.org/{z}/{x}/{y}.png']}
-      tileSize={256}
-      minzoom={0}
-      maxzoom={19}
-      attribution="© OpenStreetMap contributors"
-    >
-      <RasterLayer />
-    </RasterTileSource>
     <GeoJSONSource
       id={SourceType.Stops}
       cluster={true}
@@ -114,7 +107,7 @@
           filter={['!', ['has', 'point_count']]}
           paint={{
             'circle-color': '#ff8000',
-            'circle-radius': 6,
+            'circle-radius': 8,
             'circle-stroke-width': 1,
             'circle-stroke-color': '#000'
           }}
