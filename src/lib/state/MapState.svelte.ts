@@ -19,11 +19,13 @@ export class MapState {
   selectedVehicleError: string | undefined = $state();
 
   map: Map | undefined = $state.raw();
+  zoomLevel = $state(2);
+
   #client: Client<paths>;
   ws: WebSocket | undefined;
 
-  showStops = $derived(this.selectedLayer === LayerType.Stops);
-  showVehicles = $derived(this.selectedLayer === LayerType.Vehicles);
+  showStops = $derived(this.selectedLayer === LayerType.Stops || this.zoomLevel >= 12);
+  showVehicles = $derived(this.selectedLayer === LayerType.Vehicles || this.zoomLevel >= 12);
 
   #stopsData: Awaited<ReturnType<typeof this.fetchStops>> | undefined = $state();
   #vehiclesData: Awaited<ReturnType<typeof this.fetchVehicles>> | undefined = $state();
