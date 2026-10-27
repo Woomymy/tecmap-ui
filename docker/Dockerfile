@@ -1,22 +1,25 @@
-FROM ghcr.io/pnpm/pnpm:12 AS builder
-
+FROM node:24-alpine as base
+COPY --from=ghcr.io/pnpm/pnpm:12-alpine /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-COPY ./src ./src
-COPY ./static ./static
-COPY ./package.json ./package.json
-COPY ./pnpm-lock.yaml ./pnpm-lock.yaml
-COPY ./pnpm-workspace.yaml ./pnpm-workspace.yaml
-COPY ./tsconfig.json ./tsconfig.json
-COPY ./vite.config.ts ./vite.config.js
-
-ARG PUBLIC_API_BASE_URL=/
-ENV PUBLIC_API_BASE_URL=$PUBLIC_API_BASE_URL
+FROM base AS builder
 RUN pnpm install --frozen-lockfile
+COPY src ./src
+COPY static ./static
+COPY tsconfig.json vite.config.ts ./
 RUN pnpm run build
 
-FROM caddy:2.11.4-alpine
+FROM base AS prod-modules
+RUN pnpm install --frozen-lockfile --prod
 
+FROM node:24-alpine
 WORKDIR /app
-COPY --from=builder /app/build /app
-COPY ./docker/Caddyfile /etc/caddy/Caddyfile
+COPY --from=builder /app/build build/
+COPY --from=prod-modules /app/node_modules node_modules/
+COPY package.json .
+USER node
+ENV API_BASE_URL=/ NODE_ENV=production
+EXPOSE 3000
+CMD [ "node", "build" ]
