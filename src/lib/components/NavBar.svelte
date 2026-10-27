@@ -1,5 +1,5 @@
 <script lang="ts">
-  import logo from '$lib/assets/logo-text.svg';
+  import logo from '#lib/assets/logo-text.svg';
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import { House, Map } from '@lucide/svelte';
@@ -20,9 +20,9 @@
     </li>
     <li
       class="rounded border border-s-on-accent p-1
-            {path === resolve('/map').toString() ? 'bg-on-accent text-accent' : ''}"
+            {path === resolve('map').toString() ? 'bg-on-accent text-accent' : ''}"
     >
-      <a href={resolve('/map')}>Carte</a>
+      <a href={resolve('map')}>Carte</a>
     </li>
   </ul>
 
@@ -45,10 +45,11 @@
       </a>
     </li>
     <li class="flex cursor-pointer flex-col items-center">
-      <a class="flex flex-col items-center" href={resolve('/map')}>
-        <span class="rounded-2xl border border-accent/20 bg-accent/10 px-3 py-1">
-          <Map size={16} />
-        </span>
+      <a class="flex flex-col items-center" href={resolve('map')}>
+        <span class="rounded-2xl border border-accent/20 bg-accent/10 px-3 py-1"
+          ><Map size={16} /></span
+        >
+
         Carte
       </a>
     </li>

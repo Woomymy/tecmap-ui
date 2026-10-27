@@ -11,14 +11,20 @@
     LineLayer,
     GeolocateControl
   } from 'svelte-maplibre-gl';
-  import { belgiumBounds } from '$lib/constants';
+  import { belgiumBounds } from '#lib/constants.js';
   import { onMount } from 'svelte';
-  import { RouteType, SourceType, StopsLayers, TripShapeLayers, VehiclesLayers } from '$lib/enums';
-  import { DisplayControl } from '$lib/components/controls/DisplayControl';
-  import SidePanel from '$lib/components/SidePanel.svelte';
-  import { MapState } from '$lib/state/MapState.svelte';
-  import LoadingView from '$lib/components/LoadingView.svelte';
-  import { HistoryControl } from '$lib/components/controls/HistoryControl';
+  import {
+    RouteType,
+    SourceType,
+    StopsLayers,
+    TripShapeLayers,
+    VehiclesLayers
+  } from '#lib/enums.js';
+  import { DisplayControl } from '#lib/components/controls/DisplayControl.js';
+  import SidePanel from '#lib/components/SidePanel.svelte';
+  import { MapState } from '#lib/state/MapState.svelte.js';
+  import LoadingView from '#lib/components/LoadingView.svelte';
+  import { HistoryControl } from '#lib/components/controls/HistoryControl.js';
 
   import { MediaQuery } from 'svelte/reactivity';
 

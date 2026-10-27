@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { MapState } from '$lib/state/MapState.svelte';
+  import type { MapState } from '#lib/state/MapState.svelte.js';
   import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 
   interface Props {

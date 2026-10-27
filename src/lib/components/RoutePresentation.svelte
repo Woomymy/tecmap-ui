@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { RouteType, StopScheduleRelationship } from '$lib/enums';
-  import { formatDelay, formatTime, getDelayClasses } from '$lib/gtfs_util';
-  import type { MapState } from '$lib/state/MapState.svelte';
+  import { RouteType, StopScheduleRelationship } from '#lib/enums.js';
+  import { formatDelay, formatTime, getDelayClasses } from '#lib/gtfs_util.js';
+  import type { MapState } from '#lib/state/MapState.svelte.js';
   import {
     BusFront,
     ChevronDown,

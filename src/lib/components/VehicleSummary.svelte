@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { formatTime, getDelayClasses } from '$lib/gtfs_util';
-  import type { MapState } from '$lib/state/MapState.svelte';
+  import { formatTime, getDelayClasses } from '#lib/gtfs_util.js';
+  import type { MapState } from '#lib/state/MapState.svelte.js';
   import { Maximize, X } from '@lucide/svelte';
 
   interface Props {

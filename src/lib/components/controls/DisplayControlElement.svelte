@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { LayerType } from '$lib/enums';
-  import type { MapState } from '$lib/state/MapState.svelte';
+  import { LayerType } from '#lib/enums.js';
+  import type { MapState } from '#lib/state/MapState.svelte.js';
   import { Bus, Funnel, MapPin } from '@lucide/svelte';
 
   interface Props {

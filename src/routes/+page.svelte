@@ -1,7 +1,7 @@
 <script lang="ts">
   import createClient from 'openapi-fetch';
-  import type { paths } from '$lib/api_schema';
-  import { apiBaseUrl } from '$lib/constants';
+  import type { paths } from '#lib/api_schema';
+  import { apiBaseUrl } from '#lib/constants.js';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -43,7 +43,7 @@
   <p class="italic">Ce projet n'est pas affilié à LETEC et est basé sur les données Open Data</p>
 
   <button
-    onclick={() => goto(resolve('/map'))}
+    onclick={() => goto(resolve('map'))}
     class="mt-5 rounded bg-accent p-4 text-2xl text-on-accent hover:cursor-pointer hover:border"
     >Ouvrir la carte →</button
   >

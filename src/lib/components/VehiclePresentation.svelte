@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { components } from '$lib/api_schema';
-  import { RouteType, StopScheduleRelationship } from '$lib/enums';
-  import { formatDelay, formatTime, getDelayClasses } from '$lib/gtfs_util';
-  import type { MapState } from '$lib/state/MapState.svelte';
+  import type { components } from '#lib/api_schema';
+  import { RouteType, StopScheduleRelationship } from '#lib/enums.js';
+  import { formatDelay, formatTime, getDelayClasses } from '#lib/gtfs_util.js';
+  import type { MapState } from '#lib/state/MapState.svelte.js';
   import {
     ArrowRight,
     BusFront,

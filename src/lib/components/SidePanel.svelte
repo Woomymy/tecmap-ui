@@ -1,7 +1,7 @@
 <script lang="ts">
-  import VehiclePresentation from '$lib/components/VehiclePresentation.svelte';
-  import { AppParamsKeys } from '$lib/state/AppParams.svelte';
-  import type { MapState } from '$lib/state/MapState.svelte';
+  import VehiclePresentation from '#lib/components/VehiclePresentation.svelte';
+  import { AppParamsKeys } from '#lib/state/AppParams.svelte.js';
+  import type { MapState } from '#lib/state/MapState.svelte.js';
   import { MediaQuery } from 'svelte/reactivity';
   import RoutePresentation from './RoutePresentation.svelte';
   import StopSummary from './StopSummary.svelte';

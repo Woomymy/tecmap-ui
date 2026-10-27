@@ -1,8 +1,8 @@
 import { type IControl, Map } from 'maplibre-gl';
 import { mount, unmount } from 'svelte';
 
-import HistoryControlElement from '$lib/components/controls/HistoryControlElement.svelte';
-import type { MapState } from '$lib/state/MapState.svelte';
+import HistoryControlElement from '#lib/components/controls/HistoryControlElement.svelte';
+import type { MapState } from '#lib/state/MapState.svelte.js';
 
 export class HistoryControl implements IControl {
   #container: HTMLDivElement | undefined;
