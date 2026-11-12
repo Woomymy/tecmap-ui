@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   optimizeDeps: { exclude: ['maplibre-gl'] },
+  ssr: { noExternal: ['openapi-fetch'] },
   plugins: [
     tailwindcss(),
     sveltekit({
