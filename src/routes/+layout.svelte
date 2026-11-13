@@ -1,8 +1,16 @@
 <script lang="ts">
   import NavBar from '#lib/components/NavBar.svelte';
+  import { afterNavigate } from '$app/navigation';
   import './layout.css';
 
   let { children } = $props();
+
+  afterNavigate(async () => {
+    if ('serviceWorker' in navigator) {
+      const registration = await navigator.serviceWorker.getRegistration();
+      await registration?.update();
+    }
+  });
 </script>
 
 <div class="flex h-full flex-col overflow-hidden">
