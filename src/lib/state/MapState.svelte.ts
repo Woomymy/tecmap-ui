@@ -1,11 +1,11 @@
-import type { components, paths } from '#lib/api_schema';
+import type { components, paths } from '#lib/api_schema.js';
 import { apiBaseUrl, belgiumBounds } from '#lib/constants.js';
 import { LayerType, SourceType, StopsLayers, VehiclesLayers, type AnyLayer } from '#lib/enums.js';
 import type { GeoJSONSource, Map, MapMouseEvent } from 'maplibre-gl';
 import createClient, { type Client } from 'openapi-fetch';
 import arrowBus from '#lib/assets/arrow-bus.svg';
 import arrowTram from '#lib/assets/arrow-tram.svg';
-import type { FocusedStop, FocusedVehicle } from '#lib/states';
+import type { FocusedStop, FocusedVehicle } from '#lib/states.js';
 import { AppParams, AppParamsKeys } from './AppParams.svelte';
 
 export class MapState {
@@ -102,7 +102,7 @@ export class MapState {
               }
             }
           )
-          .catch(() => {});
+          .catch(() => { });
       };
 
       pollStops();
@@ -215,7 +215,7 @@ export class MapState {
       };
 
       // Premier appel automatique
-      pollStops().catch(() => {});
+      pollStops().catch(() => { });
 
       const interval = setInterval(pollStops, 5000);
       return () => {

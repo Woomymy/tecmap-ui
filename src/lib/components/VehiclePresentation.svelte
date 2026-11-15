@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { components } from '#lib/api_schema';
+  import type { components } from '#lib/api_schema.d.ts';
   import { RouteType, StopScheduleRelationship } from '#lib/enums.js';
   import { formatDelay, formatTime, getDelayClasses } from '#lib/gtfs_util.js';
   import type { MapState } from '#lib/state/MapState.svelte.js';
@@ -71,7 +71,10 @@
       <h2 class="rounded bg-bg-surface p-2">
         <span
           class="rounded p-0.5 text-right text-black"
-          style={'background-color: #' + selectedVehicle.props.route_color}
+          style={'background-color: #' +
+            selectedVehicle.props.route_color +
+            '; color: #' +
+            selectedVehicle.props.route_text_color}
         >
           {selectedVehicle.props.route_short_name}
         </span>

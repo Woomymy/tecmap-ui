@@ -224,7 +224,7 @@
             'text-ignore-placement': true
           }}
           paint={{
-            'text-color': '#000'
+            'text-color': ['concat', '#', ['get', 'route_text_color']]
           }}
           {onmouseenter}
           {onmouseleave}

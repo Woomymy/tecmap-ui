@@ -4,1009 +4,1038 @@
  */
 
 export interface paths {
-  '/api/v1/': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check if the API responds */
+        get: operations["ping"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Check if the API responds */
-    get: operations['ping'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/routes/count': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/routes/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the number of routes (in static GTFS) */
+        get: operations["get_routes_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get the number of routes (in static GTFS) */
-    get: operations['get_routes_count'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/stops': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/stops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all the stops in a viewbox */
+        get: operations["get_stops_in_viewbox"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get all the stops in a viewbox */
-    get: operations['get_stops_in_viewbox'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/stops/count': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/stops/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the number of stops in the database */
+        get: operations["get_stops_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get the number of stops in the database */
-    get: operations['get_stops_count'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/stops/details': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/stops/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the detailed information about a stop */
+        get: operations["get_stop_details"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get the detailed information about a stop */
-    get: operations['get_stop_details'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/stops/next_busses': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/stops/next_busses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the next busses passing at a stop */
+        get: operations["get_next_busses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get the next busses passing at a stop */
-    get: operations['get_next_busses'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/trips/shape': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/trips/shape": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the shape for a trip */
+        get: operations["get_trip_shape"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Gets the shape for a trip */
-    get: operations['get_trip_shape'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/trips/stops': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/trips/stops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all stops for a specified trip id */
+        get: operations["get_stops_by_trip_id"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get all stops for a specified trip id */
-    get: operations['get_stops_by_trip_id'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/vehicles': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/vehicles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets all the vehicles in a viewbox */
+        get: operations["get_vehicles_in_viewbox"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Gets all the vehicles in a viewbox */
-    get: operations['get_vehicles_in_viewbox'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/vehicles/count': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/vehicles/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the number of vehicles currently running (in GTFS-RT) */
+        get: operations["get_vehicles_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Get the number of vehicles currently running (in GTFS-RT) */
-    get: operations['get_vehicles_count'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/v1/ws/vehicles': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    "/api/v1/ws/vehicles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Weboscket sending real time vehicle positions updates */
+        get: operations["vehicles_positions_websocket"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
     };
-    /** Weboscket sending real time vehicle positions updates */
-    get: operations['vehicles_positions_websocket'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    ApiErrorResponse: {
-      error: boolean;
-      message: string;
+    schemas: {
+        ApiErrorResponse: {
+            error: boolean;
+            message: string;
+        };
+        CountResponse: {
+            /**
+             * Format: int64
+             * @description Number of items in the database
+             * @example 42
+             */
+            count: number;
+        };
+        DropOffType: number & (0 | 1 | 2 | 3);
+        /** @description A `GeoJSON` Feature collection */
+        GeoJsonFeatureCollection_ShapeProperties: {
+            features: components["schemas"]["GeoJsonFeature_ShapeProperties_LineStringGeometry"][];
+            /** @example FeatureCollection */
+            type: string;
+        };
+        /** @description A `GeoJSON` Feature collection */
+        GeoJsonFeatureCollection_StopPointProperties: {
+            features: components["schemas"]["GeoJsonFeature_StopPointProperties_PointGeometry"][];
+            /** @example FeatureCollection */
+            type: string;
+        };
+        /** @description A `GeoJSON` Feature collection */
+        GeoJsonFeatureCollection_VehiclePointProperties: {
+            features: components["schemas"]["GeoJsonFeature_VehiclePointProperties_PointGeometry"][];
+            /** @example FeatureCollection */
+            type: string;
+        };
+        /** @description Single Geojson feature */
+        GeoJsonFeature_ShapeProperties_LineStringGeometry: {
+            /** @description Geometry of a geojson linestring */
+            geometry: {
+                /**
+                 * @description [Longitude, Latitude]
+                 * @example [
+                 *       [
+                 *         5.3,
+                 *         50.1
+                 *       ],
+                 *       [
+                 *         5.300001,
+                 *         50.10001
+                 *       ]
+                 *     ]
+                 */
+                coordinates: [
+                    number,
+                    number
+                ][];
+                /** @example LineString */
+                type: string;
+            };
+            /** @description Properties (color, id) of a GTFS shape */
+            properties: {
+                /**
+                 * @description The GTFS id of the shape
+                 * @example L00340014
+                 */
+                id: string;
+                /**
+                 * @description The color of the shape (from route color)
+                 * @example ff00ff
+                 */
+                route_color: string;
+            };
+            /** @example Feature */
+            type: string;
+        };
+        /** @description Single Geojson feature */
+        GeoJsonFeature_StopPointProperties_PointGeometry: {
+            /** @description Geometry of a geojson point */
+            geometry: {
+                /**
+                 * @description [Longitute, Latitude]
+                 * @example [
+                 *       5.3,
+                 *       50.1
+                 *     ]
+                 */
+                coordinates: [
+                    number,
+                    number
+                ];
+                /** @example Point */
+                type: string;
+            };
+            properties: {
+                /**
+                 * @description The GTFS id of the stop
+                 * @example H1ms290a
+                 */
+                id: string;
+            };
+            /** @example Feature */
+            type: string;
+        };
+        /** @description Single Geojson feature */
+        GeoJsonFeature_VehiclePointProperties_PointGeometry: {
+            /** @description Geometry of a geojson point */
+            geometry: {
+                /**
+                 * @description [Longitute, Latitude]
+                 * @example [
+                 *       5.3,
+                 *       50.1
+                 *     ]
+                 */
+                coordinates: [
+                    number,
+                    number
+                ];
+                /** @example Point */
+                type: string;
+            };
+            /** @description Vehicle Properties */
+            properties: {
+                /**
+                 * Format: float
+                 * @description Bearing of the vehicle (orientation from north)
+                 * @example 90
+                 */
+                bearing: number;
+                /**
+                 * @description The ID of the vehicle
+                 * @example 7403
+                 */
+                id: string;
+                /** @description True if the vehicle is stopped */
+                is_stopped: boolean;
+                /**
+                 * Format: double
+                 * @description The current latitude of the vehicle
+                 */
+                lat: number;
+                /**
+                 * Format: double
+                 * @description The current longitude of the vehicle
+                 */
+                lon: number;
+                /**
+                 * Format: int32
+                 * @description The current stop sequence of the vehicle
+                 * @example 2
+                 */
+                next_stop?: number | null;
+                /**
+                 * @description The color of the route
+                 * @example ff00ff
+                 */
+                route_color: string;
+                /**
+                 * @description The short name of the route
+                 * @example 365a
+                 */
+                route_short_name: string;
+                /**
+                 * @description The text color used to write on the route color
+                 * @example 000000
+                 */
+                route_text_color: string;
+                /** @description Type of route (tram, bus, metro, ...) */
+                route_type: components["schemas"]["RouteType"];
+                /**
+                 * Format: float
+                 * @description Current speed of the vehicle in km/h
+                 * @example 30
+                 */
+                speed: number;
+                /**
+                 * @description The current GTFS trip id the vehicle
+                 * @example 56028209-C2026-choi-Sem-N-3-12
+                 */
+                trip_id: string;
+            };
+            /** @example Feature */
+            type: string;
+        };
+        /** @description GTFS Location type (station, platform, ...) */
+        LocationType: number & (0 | 1 | 2 | 3 | 4);
+        PickUpType: number & (0 | 1 | 2 | 3);
+        /** @description A stop visit by a vehicle */
+        RealTimeVehicleVisit: components["schemas"]["StaticVehicleVisit"] & {
+            /**
+             * Format: int32
+             * @description The arrival delay (if any)
+             */
+            arrival_delay: number;
+            /**
+             * Format: int32
+             * @description The departure delay (if any)
+             */
+            departure_delay: number;
+            /** @description True if the response data is from real time sources */
+            real_time: boolean;
+            /** @description GTFS `ScheduleRelationship` */
+            schedule_relationship: components["schemas"]["StopScheduleRelationship"];
+        };
+        RealtimeStopDto: components["schemas"]["StopTime"] & {
+            /**
+             * Format: int32
+             * @description The arrival delay (if applicable)
+             * @example 360
+             */
+            arrival_delay: number;
+            /**
+             * Format: int32
+             * @description The arrival delay (if applicable)
+             * @example 0
+             */
+            departure_delay: number;
+            /** @description True if the data comes from a realtime source */
+            real_time: boolean;
+            /** @description The GTFS schedule relationship (from the GTFS-RT feed) */
+            schedule_relationship: components["schemas"]["StopScheduleRelationship"];
+            /** @description Informations about the stop */
+            stop_info: components["schemas"]["Stop"];
+        };
+        /** @description GTFS Route type (metro, tram, bus) */
+        RouteType: number & (0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 11 | 12);
+        /** @description Properties (color, id) of a GTFS shape */
+        ShapeProperties: {
+            /**
+             * @description The GTFS id of the shape
+             * @example L00340014
+             */
+            id: string;
+            /**
+             * @description The color of the shape (from route color)
+             * @example ff00ff
+             */
+            route_color: string;
+        };
+        StaticVehicleVisit: {
+            /**
+             * Format: int32
+             * @description Arrival time in seconds after midnight
+             * @example 3600
+             */
+            arrival_time: number;
+            /**
+             * Format: int32
+             * @description Departure time in seconds after midnight
+             * @example 3600
+             */
+            departure_time: number;
+            /**
+             * @description The route color
+             * @example ff00ff
+             */
+            route_color: string;
+            /**
+             * @description The GTFS route id
+             * @example 0086-21633
+             */
+            route_id: string;
+            /**
+             * @description The route short name
+             * @example 365a
+             */
+            route_short_name: string;
+            /**
+             * @description The route text color
+             * @example 000000
+             */
+            route_text_color: string;
+            /**
+             * Format: int32
+             * @description The GTFS stop sequence
+             * @example 2
+             */
+            stop_sequence: number;
+            /**
+             * @description Trip headsign (usually direction)
+             * @example Charleroi
+             */
+            trip_headsign: string;
+            /**
+             * @description The GTFS trip id
+             * @example 56028209-C2026-choi-Sem-N-3-12
+             */
+            trip_id: string;
+            /**
+             * @description The name of the last stop of the trip
+             * @example CHARLEROI Parc (M)
+             */
+            trip_last_stop_name: string;
+        };
+        /** @description Details of a stop */
+        Stop: {
+            /** @description The GTFS stop code */
+            code?: string | null;
+            /**
+             * @description The description of the stop
+             * @example Boulevard Winston Churchill
+             */
+            desc?: string | null;
+            /** @example H1ms290a */
+            id: string;
+            /**
+             * Format: double
+             * @description Latitude of the stop
+             * @example 50.460984
+             */
+            lat?: number | null;
+            location_type?: components["schemas"]["LocationType"] | null;
+            /**
+             * Format: double
+             * @description Longitude of the stop
+             * @example 3.955456
+             */
+            lon?: number | null;
+            /**
+             * @description The name of the stop
+             * @example MONS Lycée
+             */
+            name: string;
+            /** @description GTFS parent station id (if applicable) */
+            parent_station?: string | null;
+            /** @description GTFS platform code (if applicable) */
+            platform_code?: string | null;
+            /** @description Wheelchair boarding at the stop */
+            wheelchair_boarding: components["schemas"]["WheelchairBoarding"];
+            /**
+             * @description The stop zone id
+             * @example 3101
+             */
+            zone_id: string;
+        };
+        StopLine: {
+            /** @description Headsign of the trip passing at the stop */
+            heading?: string | null;
+            /** @description The color of the route */
+            route_color: string;
+            /** @description The short name of the route */
+            route_short_name: string;
+            /** @description Text color used to write on the route color */
+            route_text_color: string;
+            /** @description The GTFS stop id */
+            stop_id: string;
+        };
+        StopPointProperties: {
+            /**
+             * @description The GTFS id of the stop
+             * @example H1ms290a
+             */
+            id: string;
+        };
+        StopScheduleRelationship: number & (0 | 1 | 2 | 3);
+        StopTime: {
+            /**
+             * Format: int32
+             * @description Arrival time in seconds after midnight
+             * @example 3600
+             */
+            arrival_time: number;
+            /**
+             * Format: int32
+             * @description Departure time in seconds after midnight
+             * @example 3600
+             */
+            departure_time: number;
+            /** @description The GTFS `DropOffType` for the stop */
+            drop_off_type: components["schemas"]["DropOffType"];
+            /** @description The GTFS `PickUpType` for the stop */
+            pickup_type: components["schemas"]["PickUpType"];
+            /**
+             * @description The GTFS stop id
+             * @example H1ms290a
+             */
+            stop_id: string;
+            /**
+             * Format: int32
+             * @description The `stop_sequence` of the stop in the trip
+             * @example 2
+             */
+            stop_sequence: number;
+        };
+        /** @description Stop details */
+        StopsDetailsResponse: components["schemas"]["Stop"] & {
+            /** @description The list of lines passing at a stop */
+            lines: components["schemas"]["StopLine"][];
+        };
+        /** @description Vehicle Properties */
+        VehiclePointProperties: {
+            /**
+             * Format: float
+             * @description Bearing of the vehicle (orientation from north)
+             * @example 90
+             */
+            bearing: number;
+            /**
+             * @description The ID of the vehicle
+             * @example 7403
+             */
+            id: string;
+            /** @description True if the vehicle is stopped */
+            is_stopped: boolean;
+            /**
+             * Format: double
+             * @description The current latitude of the vehicle
+             */
+            lat: number;
+            /**
+             * Format: double
+             * @description The current longitude of the vehicle
+             */
+            lon: number;
+            /**
+             * Format: int32
+             * @description The current stop sequence of the vehicle
+             * @example 2
+             */
+            next_stop?: number | null;
+            /**
+             * @description The color of the route
+             * @example ff00ff
+             */
+            route_color: string;
+            /**
+             * @description The short name of the route
+             * @example 365a
+             */
+            route_short_name: string;
+            /**
+             * @description The text color used to write on the route color
+             * @example 000000
+             */
+            route_text_color: string;
+            /** @description Type of route (tram, bus, metro, ...) */
+            route_type: components["schemas"]["RouteType"];
+            /**
+             * Format: float
+             * @description Current speed of the vehicle in km/h
+             * @example 30
+             */
+            speed: number;
+            /**
+             * @description The current GTFS trip id the vehicle
+             * @example 56028209-C2026-choi-Sem-N-3-12
+             */
+            trip_id: string;
+        };
+        WheelchairBoarding: number & (0 | 1 | 2);
     };
-    CountResponse: {
-      /**
-       * Format: int64
-       * @description Number of items in the database
-       * @example 42
-       */
-      count: number;
-    };
-    DropOffType: number & (0 | 1 | 2 | 3);
-    /** @description A `GeoJSON` Feature collection */
-    GeoJsonFeatureCollection_ShapeProperties: {
-      features: components['schemas']['GeoJsonFeature_ShapeProperties_LineStringGeometry'][];
-      /** @example FeatureCollection */
-      type: string;
-    };
-    /** @description A `GeoJSON` Feature collection */
-    GeoJsonFeatureCollection_StopPointProperties: {
-      features: components['schemas']['GeoJsonFeature_StopPointProperties_PointGeometry'][];
-      /** @example FeatureCollection */
-      type: string;
-    };
-    /** @description A `GeoJSON` Feature collection */
-    GeoJsonFeatureCollection_VehiclePointProperties: {
-      features: components['schemas']['GeoJsonFeature_VehiclePointProperties_PointGeometry'][];
-      /** @example FeatureCollection */
-      type: string;
-    };
-    /** @description Single Geojson feature */
-    GeoJsonFeature_ShapeProperties_LineStringGeometry: {
-      /** @description Geometry of a geojson linestring */
-      geometry: {
-        /**
-         * @description [Longitude, Latitude]
-         * @example [
-         *       [
-         *         5.3,
-         *         50.1
-         *       ],
-         *       [
-         *         5.300001,
-         *         50.10001
-         *       ]
-         *     ]
-         */
-        coordinates: [number, number][];
-        /** @example LineString */
-        type: string;
-      };
-      /** @description Properties (color, id) of a GTFS shape */
-      properties: {
-        /**
-         * @description The GTFS id of the shape
-         * @example L00340014
-         */
-        id: string;
-        /**
-         * @description The color of the shape (from route color)
-         * @example ff00ff
-         */
-        route_color: string;
-      };
-      /** @example Feature */
-      type: string;
-    };
-    /** @description Single Geojson feature */
-    GeoJsonFeature_StopPointProperties_PointGeometry: {
-      /** @description Geometry of a geojson point */
-      geometry: {
-        /**
-         * @description [Longitute, Latitude]
-         * @example [
-         *       5.3,
-         *       50.1
-         *     ]
-         */
-        coordinates: [number, number];
-        /** @example Point */
-        type: string;
-      };
-      properties: {
-        /**
-         * @description The GTFS id of the stop
-         * @example H1ms290a
-         */
-        id: string;
-      };
-      /** @example Feature */
-      type: string;
-    };
-    /** @description Single Geojson feature */
-    GeoJsonFeature_VehiclePointProperties_PointGeometry: {
-      /** @description Geometry of a geojson point */
-      geometry: {
-        /**
-         * @description [Longitute, Latitude]
-         * @example [
-         *       5.3,
-         *       50.1
-         *     ]
-         */
-        coordinates: [number, number];
-        /** @example Point */
-        type: string;
-      };
-      /** @description Vehicle Properties */
-      properties: {
-        /**
-         * Format: float
-         * @description Bearing of the vehicle (orientation from north)
-         * @example 90
-         */
-        bearing: number;
-        /**
-         * @description The ID of the vehicle
-         * @example 7403
-         */
-        id: string;
-        /** @description True if the vehicle is stopped */
-        is_stopped: boolean;
-        /**
-         * Format: double
-         * @description The current latitude of the vehicle
-         */
-        lat: number;
-        /**
-         * Format: double
-         * @description The current longitude of the vehicle
-         */
-        lon: number;
-        /**
-         * Format: int32
-         * @description The current stop sequence of the vehicle
-         * @example 2
-         */
-        next_stop?: number | null;
-        /**
-         * @description The color of the route
-         * @example ff00ff
-         */
-        route_color: string;
-        /**
-         * @description The short name of the route
-         * @example 365a
-         */
-        route_short_name: string;
-        /** @description Type of route (tram, bus, metro, ...) */
-        route_type: components['schemas']['RouteType'];
-        /**
-         * Format: float
-         * @description Current speed of the vehicle in km/h
-         * @example 30
-         */
-        speed: number;
-        /**
-         * @description The current GTFS trip id the vehicle
-         * @example 56028209-C2026-choi-Sem-N-3-12
-         */
-        trip_id: string;
-      };
-      /** @example Feature */
-      type: string;
-    };
-    /** @description GTFS Location type (station, platform, ...) */
-    LocationType: number & (0 | 1 | 2 | 3 | 4);
-    PickUpType: number & (0 | 1 | 2 | 3);
-    /** @description A stop visit by a vehicle */
-    RealTimeVehicleVisit: components['schemas']['StaticVehicleVisit'] & {
-      /**
-       * Format: int32
-       * @description The arrival delay (if any)
-       */
-      arrival_delay: number;
-      /**
-       * Format: int32
-       * @description The departure delay (if any)
-       */
-      departure_delay: number;
-      /** @description True if the response data is from real time sources */
-      real_time: boolean;
-      /** @description GTFS `ScheduleRelationship` */
-      schedule_relationship: components['schemas']['StopScheduleRelationship'];
-    };
-    RealtimeStopDto: components['schemas']['StopTime'] & {
-      /**
-       * Format: int32
-       * @description The arrival delay (if applicable)
-       * @example 360
-       */
-      arrival_delay: number;
-      /**
-       * Format: int32
-       * @description The arrival delay (if applicable)
-       * @example 0
-       */
-      departure_delay: number;
-      /** @description True if the data comes from a realtime source */
-      real_time: boolean;
-      /** @description The GTFS schedule relationship (from the GTFS-RT feed) */
-      schedule_relationship: components['schemas']['StopScheduleRelationship'];
-      /** @description Informations about the stop */
-      stop_info: components['schemas']['Stop'];
-    };
-    /** @description GTFS Route type (metro, tram, bus) */
-    RouteType: number & (0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 11 | 12);
-    /** @description Properties (color, id) of a GTFS shape */
-    ShapeProperties: {
-      /**
-       * @description The GTFS id of the shape
-       * @example L00340014
-       */
-      id: string;
-      /**
-       * @description The color of the shape (from route color)
-       * @example ff00ff
-       */
-      route_color: string;
-    };
-    StaticVehicleVisit: {
-      /**
-       * Format: int32
-       * @description Arrival time in seconds after midnight
-       * @example 3600
-       */
-      arrival_time: number;
-      /**
-       * Format: int32
-       * @description Departure time in seconds after midnight
-       * @example 3600
-       */
-      departure_time: number;
-      /**
-       * @description The route color
-       * @example ff00ff
-       */
-      route_color: string;
-      /**
-       * @description The GTFS route id
-       * @example 0086-21633
-       */
-      route_id: string;
-      /**
-       * @description The route short name
-       * @example 365a
-       */
-      route_short_name: string;
-      /**
-       * Format: int32
-       * @description The GTFS stop sequence
-       * @example 2
-       */
-      stop_sequence: number;
-      /**
-       * @description Trip headsign (usually direction)
-       * @example Charleroi
-       */
-      trip_headsign: string;
-      /**
-       * @description The GTFS trip id
-       * @example 56028209-C2026-choi-Sem-N-3-12
-       */
-      trip_id: string;
-      /**
-       * @description The name of the last stop of the trip
-       * @example CHARLEROI Parc (M)
-       */
-      trip_last_stop_name: string;
-    };
-    /** @description Details of a stop */
-    Stop: {
-      /** @description The GTFS stop code */
-      code?: string | null;
-      /**
-       * @description The description of the stop
-       * @example Boulevard Winston Churchill
-       */
-      desc?: string | null;
-      /** @example H1ms290a */
-      id: string;
-      /**
-       * Format: double
-       * @description Latitude of the stop
-       * @example 50.460984
-       */
-      lat?: number | null;
-      location_type?: null | components['schemas']['LocationType'];
-      /**
-       * Format: double
-       * @description Longitude of the stop
-       * @example 3.955456
-       */
-      lon?: number | null;
-      /**
-       * @description The name of the stop
-       * @example MONS Lycée
-       */
-      name: string;
-      /** @description GTFS parent station id (if applicable) */
-      parent_station?: string | null;
-      /** @description GTFS platform code (if applicable) */
-      platform_code?: string | null;
-      /**
-       * @description The stop zone id
-       * @example 3101
-       */
-      zone_id: string;
-    };
-    StopLine: {
-      /** @description Headsign of the trip passing at the stop */
-      heading?: string | null;
-      /** @description The color of the route */
-      route_color: string;
-      /** @description The short name of the route */
-      route_short_name: string;
-      /** @description The GTFS stop id */
-      stop_id: string;
-    };
-    StopPointProperties: {
-      /**
-       * @description The GTFS id of the stop
-       * @example H1ms290a
-       */
-      id: string;
-    };
-    StopScheduleRelationship: number & (0 | 1 | 2 | 3);
-    StopTime: {
-      /**
-       * Format: int32
-       * @description Arrival time in seconds after midnight
-       * @example 3600
-       */
-      arrival_time: number;
-      /**
-       * Format: int32
-       * @description Departure time in seconds after midnight
-       * @example 3600
-       */
-      departure_time: number;
-      /** @description The GTFS `DropOffType` for the stop */
-      drop_off_type: components['schemas']['DropOffType'];
-      /** @description The GTFS `PickUpType` for the stop */
-      pickup_type: components['schemas']['PickUpType'];
-      /**
-       * @description The GTFS stop id
-       * @example H1ms290a
-       */
-      stop_id: string;
-      /**
-       * Format: int32
-       * @description The `stop_sequence` of the stop in the trip
-       * @example 2
-       */
-      stop_sequence: number;
-    };
-    /** @description Stop details */
-    StopsDetailsResponse: components['schemas']['Stop'] & {
-      /** @description The list of lines passing at a stop */
-      lines: components['schemas']['StopLine'][];
-    };
-    /** @description Vehicle Properties */
-    VehiclePointProperties: {
-      /**
-       * Format: float
-       * @description Bearing of the vehicle (orientation from north)
-       * @example 90
-       */
-      bearing: number;
-      /**
-       * @description The ID of the vehicle
-       * @example 7403
-       */
-      id: string;
-      /** @description True if the vehicle is stopped */
-      is_stopped: boolean;
-      /**
-       * Format: double
-       * @description The current latitude of the vehicle
-       */
-      lat: number;
-      /**
-       * Format: double
-       * @description The current longitude of the vehicle
-       */
-      lon: number;
-      /**
-       * Format: int32
-       * @description The current stop sequence of the vehicle
-       * @example 2
-       */
-      next_stop?: number | null;
-      /**
-       * @description The color of the route
-       * @example ff00ff
-       */
-      route_color: string;
-      /**
-       * @description The short name of the route
-       * @example 365a
-       */
-      route_short_name: string;
-      /** @description Type of route (tram, bus, metro, ...) */
-      route_type: components['schemas']['RouteType'];
-      /**
-       * Format: float
-       * @description Current speed of the vehicle in km/h
-       * @example 30
-       */
-      speed: number;
-      /**
-       * @description The current GTFS trip id the vehicle
-       * @example 56028209-C2026-choi-Sem-N-3-12
-       */
-      trip_id: string;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  ping: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    ping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The API received the ping request */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example pong */
+                    "text/plain": string;
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description The API received the ping request */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    get_routes_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          /** @example pong */
-          'text/plain': string;
+        requestBody?: never;
+        responses: {
+            /** @description Number of routes in database */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
         };
-      };
     };
-  };
-  get_routes_count: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    get_stops_in_viewbox: {
+        parameters: {
+            query: {
+                min_lon: number;
+                min_lat: number;
+                max_lon: number;
+                max_lat: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of the stops in the viewbox */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeoJsonFeatureCollection_StopPointProperties"];
+                };
+            };
+            /** @description Stop was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Number of routes in database */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    get_stops_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['CountResponse'];
+        requestBody?: never;
+        responses: {
+            /** @description The stops count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
         };
-      };
-      /** @description An internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
     };
-  };
-  get_stops_in_viewbox: {
-    parameters: {
-      query: {
-        min_lon: number;
-        min_lat: number;
-        max_lon: number;
-        max_lat: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    get_stop_details: {
+        parameters: {
+            query: {
+                /**
+                 * @description GTFS ID of the stop
+                 * @example H1ms290a
+                 */
+                stop_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Details of the stop */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StopsDetailsResponse"];
+                };
+            };
+            /** @description Stop was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description List of the stops in the viewbox */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    get_next_busses: {
+        parameters: {
+            query: {
+                /**
+                 * @description GTFS ID of the stop
+                 * @example H1ms290a
+                 */
+                stop_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['GeoJsonFeatureCollection_StopPointProperties'];
+        requestBody?: never;
+        responses: {
+            /** @description The list of next busses */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealTimeVehicleVisit"][];
+                };
+            };
+            /** @description Internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
         };
-      };
-      /** @description Stop was not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-      /** @description Internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
     };
-  };
-  get_stops_count: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
+    get_trip_shape: {
+        parameters: {
+            query: {
+                /**
+                 * @description The id of the trip
+                 * @example 56028209-C2026-choi-Sem-N-3-12
+                 */
+                trip_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The GeoJSON of the shape */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeoJsonFeatureCollection_ShapeProperties"];
+                };
+            };
+            /** @description Shape / trip not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description An unexpected error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description The stops count */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    get_stops_by_trip_id: {
+        parameters: {
+            query: {
+                /**
+                 * @description The id of the trip
+                 * @example 56028209-C2026-choi-Sem-N-3-12
+                 */
+                trip_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['CountResponse'];
+        requestBody?: never;
+        responses: {
+            /** @description The list of stops */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RealtimeStopDto"][];
+                };
+            };
+            /** @description Trip not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
         };
-      };
-      /** @description An internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
     };
-  };
-  get_stop_details: {
-    parameters: {
-      query: {
-        /**
-         * @description GTFS ID of the stop
-         * @example H1ms290a
-         */
-        stop_id: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    get_vehicles_in_viewbox: {
+        parameters: {
+            query: {
+                min_lon: number;
+                min_lat: number;
+                max_lon: number;
+                max_lat: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Vehicles list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeoJsonFeatureCollection_VehiclePointProperties"];
+                };
+            };
+            /** @description Bad request: Viewbox too big */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description Details of the stop */
-      200: {
-        headers: {
-          [name: string]: unknown;
+    get_vehicles_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
         };
-        content: {
-          'application/json': components['schemas']['StopsDetailsResponse'];
+        requestBody?: never;
+        responses: {
+            /** @description Number of vehicles currently running */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
+                };
+            };
+            /** @description An internal error occurred */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
         };
-      };
-      /** @description Stop was not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-      /** @description Internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
     };
-  };
-  get_next_busses: {
-    parameters: {
-      query: {
-        /**
-         * @description GTFS ID of the stop
-         * @example H1ms290a
-         */
-        stop_id: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
+    vehicles_positions_websocket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /**
+             * @description Successfully established WS connection.
+             *
+             *     Server -> Client Messages: PointGeoJsonFeatureCollection<VehiclePointProperties> (see [/vehicles](#/default/at) for more information
+             *     Client -> Server Messages:
+             *
+             *     - Viewbox updates (viewbox) JSON:
+             *         - `{ min_lon: f64, min_lat: f64, max_lon: f64, max_lat: f64 }`
+             *         - Example: `{ "min_lon": 0.0, "min_lat": 0.0, "max_lon": 1.0, "max_lat": 1.0 }`
+             */
+            101: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
     };
-    requestBody?: never;
-    responses: {
-      /** @description The list of next busses */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RealTimeVehicleVisit'][];
-        };
-      };
-      /** @description Internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-    };
-  };
-  get_trip_shape: {
-    parameters: {
-      query: {
-        /**
-         * @description The id of the trip
-         * @example 56028209-C2026-choi-Sem-N-3-12
-         */
-        trip_id: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description The GeoJSON of the shape */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['GeoJsonFeatureCollection_ShapeProperties'];
-        };
-      };
-      /** @description Shape / trip not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-      /** @description An unexpected error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-    };
-  };
-  get_stops_by_trip_id: {
-    parameters: {
-      query: {
-        /**
-         * @description The id of the trip
-         * @example 56028209-C2026-choi-Sem-N-3-12
-         */
-        trip_id: string;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description The list of stops */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RealtimeStopDto'][];
-        };
-      };
-      /** @description Trip not found */
-      404: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-      /** @description An internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-    };
-  };
-  get_vehicles_in_viewbox: {
-    parameters: {
-      query: {
-        min_lon: number;
-        min_lat: number;
-        max_lon: number;
-        max_lat: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Vehicles list */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['GeoJsonFeatureCollection_VehiclePointProperties'];
-        };
-      };
-      /** @description Bad request: Viewbox too big */
-      400: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-      /** @description An internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-    };
-  };
-  get_vehicles_count: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Number of vehicles currently running */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CountResponse'];
-        };
-      };
-      /** @description An internal error occurred */
-      500: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['ApiErrorResponse'];
-        };
-      };
-    };
-  };
-  vehicles_positions_websocket: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /**
-       * @description Successfully established WS connection.
-       *
-       *     Server -> Client Messages: PointGeoJsonFeatureCollection<VehiclePointProperties> (see [/vehicles](#/default/at) for more information
-       *     Client -> Server Messages:
-       *
-       *     - Viewbox updates (viewbox) JSON:
-       *         - `{ min_lon: f64, min_lat: f64, max_lon: f64, max_lat: f64 }`
-       *         - Example: `{ "min_lon": 0.0, "min_lat": 0.0, "max_lon": 1.0, "max_lat": 1.0 }`
-       */
-      101: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
 }

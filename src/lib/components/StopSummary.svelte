@@ -30,7 +30,10 @@
           >
           <span
             class="rounded p-0.5 text-right text-black"
-            style={'background-color: #' + nextVisit.route_color}
+            style={'background-color: #' +
+              nextVisit.route_color +
+              '; color: #' +
+              nextVisit.route_text_color}
           >
             {nextVisit.route_short_name}
           </span>

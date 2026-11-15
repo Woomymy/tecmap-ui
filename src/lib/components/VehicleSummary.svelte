@@ -32,7 +32,10 @@
         <p>
           <span
             class="rounded p-0.5 text-right text-black"
-            style={'background-color: #' + selectedVehicle.props.route_color}
+            style={'background-color: #' +
+              selectedVehicle.props.route_color +
+              '; color: #' +
+              selectedVehicle.props.route_text_color}
           >
             {selectedVehicle.props.route_short_name}
           </span>

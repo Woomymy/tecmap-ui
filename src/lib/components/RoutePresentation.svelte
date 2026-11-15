@@ -73,7 +73,7 @@
         <div class="rounded bg-bg-surface p-1">
           <span
             class="rounded p-0.5 text-right text-black"
-            style={'background-color: #' + line.route_color}
+            style={'background-color: #' + line.route_color + '; color: #' + line.route_text_color}
           >
             {line.route_short_name}
           </span>
@@ -129,8 +129,12 @@
             <span class={`${classes} text-center`}>
               {formatDelay(visit.departure_delay, visit.schedule_relationship)}</span
             >
-            <span style={'background-color: #' + visit.route_color} class="rounded p-0.5 text-black"
-              >{visit.route_short_name}</span
+            <span
+              style={'background-color: #' +
+                visit.route_color +
+                '; color: #' +
+                visit.route_text_color}
+              class="rounded p-0.5 text-black">{visit.route_short_name}</span
             >
             <span>{visit.trip_last_stop_name}</span>
             {#if visit.real_time}
