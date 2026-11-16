@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
@@ -7,7 +6,10 @@
 </script>
 
 <svelte:head>
-  <title>TECMap - Accueil</title>
+  <title>TECMap - Bus LETEC en temps réel</title>
+  <meta name="description" content="Carte en temps réel des bus LETEC" />
+  <meta property="og:description" content="Carte en temps réel des bus LETEC" />
+  <link rel="canonical" href="https://tecmap.woomy.be/" />
 </svelte:head>
 
 <div class="m-5 text-xl">
@@ -17,10 +19,10 @@
   <p>Affichez l'itinéraire, les prochains passages à un arrêt, ...</p>
   <p class="italic">Ce projet n'est pas affilié à LETEC et est basé sur les données Open Data</p>
 
-  <button
-    onclick={() => goto(resolve('map'))}
-    class="mt-5 rounded bg-accent p-4 text-2xl text-on-accent hover:cursor-pointer hover:border"
-    >Ouvrir la carte →</button
+  <a
+    href={resolve('/map')}
+    class="mt-5 inline-block rounded bg-accent p-4 text-2xl text-on-accent hover:border"
+    >Ouvrir la carte →</a
   >
 
   <h2 class="mt-5 mb-5 text-center text-5xl">Statistiques</h2>

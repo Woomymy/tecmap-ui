@@ -49,6 +49,16 @@
 
 <svelte:head>
   <title>TECMap - Carte</title>
+
+  <meta
+    name="description"
+    content="Suivez en temps réel votre bus et les prochains passages à votre arrêt"
+  />
+  <meta
+    property="og:description"
+    content="Suivez en temps réel votre bus et les prochains passages à votre arrêt"
+  />
+  <link rel="canonical" href="https://tecmap.woomy.be/map" />
 </svelte:head>
 
 <div class="flex min-h-0 flex-1 flex-col md:flex-row">

@@ -1,7 +1,11 @@
 {
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
   "name": "TECMap",
   "short_name": "TECMap",
   "description": "TECMap - Carte en temps réel des bus letec",
+  "id": "/",
+  "lang": "fr-BE",
+  "categories": ["navigation", "transit"],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -38,5 +42,11 @@
       "type": "image/png",
       "purpose": "monochrome"
     }
+  ],
+  "screenshots": [
+    { "src": "/assets/pwa/screenshots/mobile-map.png", "sizes": "1080 x 2424", "type": "image/png", "form_factor": "narrow", "label": "Suivi d'un bus en temps réel" }
+  ],
+  "shortcuts": [
+    { "name": "Carte", "url": "/map" }
   ]
 }
